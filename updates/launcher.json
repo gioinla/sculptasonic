@@ -1,0 +1,7 @@
+{
+ "version": "3.10.2",
+ "build": 44,
+ "url": "https://sculptasonic.com/updates/Giosound-launcher-3.10.2.zip",
+ "signature": "yH2ItdBdunR7uMi5flCJi08rCji3ODgY2eyz24yfFWdAZUxBOJcQS7HhdifKVrE/srhQkha2i9dce5BbBewXCA==",
+ "notes": "Updates itself from now on. Clicking a synth in the launcher opens just that synth with a keyboard. The window fits your screen. Help > Send Feedback."
+}

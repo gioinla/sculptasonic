@@ -61,9 +61,14 @@ nav span{margin-left:auto;font-weight:600;font-size:15px;opacity:.85}
 .credit{font-size:15px;margin-top:14px}
 
 /* talk */
-.talk{background:var(--sky);color:var(--ink);display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}
+.talk{background:var(--sky);color:var(--ink)}
 .talk h2{font-size:clamp(32px,4vw,46px)}
-.talk .mail{font:clamp(22px,3vw,32px) Anton,sans-serif;text-decoration:none;background:var(--ink);color:var(--yel);padding:12px 22px;border-radius:999px;overflow-wrap:anywhere}
+#fb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:860px}
+#fb textarea{grid-column:1/-1}
+#fb select,#fb textarea{font:16px "Work Sans",sans-serif;min-height:52px;border-radius:14px;border:3px solid var(--ink);background:#fff;color:var(--ink);padding:10px 14px}
+.send{grid-column:1/-1;justify-self:start;min-height:54px;padding:0 34px;border:0;border-radius:999px;background:var(--ink);color:var(--yel);font:800 18px "Work Sans",sans-serif;cursor:pointer}
+.or{font-weight:600;margin-top:14px}
+@media(max-width:600px){#fb{grid-template-columns:minmax(0,1fr)}}
 footer{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;font-weight:600}
 footer .big{font:30px Anton,sans-serif}
 @media(max-width:900px){.apps{grid-template-columns:minmax(0,1fr)}.coming{grid-template-columns:minmax(0,1fr)}}
@@ -115,9 +120,18 @@ footer .big{font:30px Anton,sans-serif}
  </div>
 </section>
 
-<section class="band talk">
- <h2>Tell me what you think</h2>
- <a class="mail" href="mailto:feedback@giosound.com">feedback@giosound.com</a>
+<section class="band talk" id="help">
+ <div class="wrap">
+  <h2>Something not working? Tell me.</h2>
+  <p class="lede" style="opacity:1">Pick the app, pick what happened, write a line. It goes straight to the team that fixes it.</p>
+  <form id="fb">
+   <select id="fb-app" aria-label="Which app"><option>Audio Bubble Basic</option><option>Audio Bubble Learn</option><option>Synth Player</option><option>This page</option></select>
+   <select id="fb-kind" aria-label="What happened"><option>Something broke</option><option>It won't open</option><option>An idea</option><option>A correction</option><option>I love it</option></select>
+   <textarea id="fb-msg" rows="3" aria-label="Your message" placeholder="What happened? One line is fine."></textarea>
+   <button class="send" type="submit">Send</button>
+  </form>
+  <p class="or">Or email <a href="mailto:feedback@giosound.com">feedback@giosound.com</a></p>
+ </div>
 </section>
 
 <footer class="band">
@@ -141,6 +155,7 @@ const apps=[
 document.getElementById('apps').innerHTML=apps.map(x=>`<article class="app" style="--c:${x.c}"><div class="art">${art[x.a]}</div><div class="body"><h3>${x.n}</h3><div class="meta">${x.tag?`<span class="new">${x.tag}</span>`:''}${x.m.map(s=>`<span>${s}</span>`).join('')}</div><p>${x.d}</p><a class="dl" href="../downloads/${x.f}" download>${down}Download</a></div></article>`).join('');
 const rooms=[["1","Bogotá","var(--yel)"],["2","Viareggio","var(--sky)"],["3","Gainesville","var(--grn)"],["4","New Orleans","var(--org)"],["5","Hollywood","var(--rose)"],["6","Now","var(--paper)"]];
 document.getElementById('rooms').innerHTML=rooms.map(([n,t,c])=>`<div class="room" style="--c:${c}${c=='var(--paper)'?';border:3px solid var(--ink)':''}"><b>${n}</b>${t}</div>`).join('');
+document.getElementById('fb').addEventListener('submit',e=>{e.preventDefault();const a=document.getElementById('fb-app').value,k=document.getElementById('fb-kind').value,m=document.getElementById('fb-msg').value;location.href='mailto:feedback@giosound.com?subject='+encodeURIComponent(a+': '+k)+'&body='+encodeURIComponent(m+'\n\n('+navigator.userAgent+')');});
 }
 </script>
 </body>

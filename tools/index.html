@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sculptasonic tools</title>
+<meta name="claude:search" content="A page of free Mac music tools from a sound studio brand: two Audio Bubble apps and a synth player with big download buttons, a studio app still in the works, and a problem-report form. Teal hero with bold quarter-circle sound ripples in gold, rose and plum. Like a developer's free downloads page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=DM+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--teal:#1fb5a8;--plum:#7a2a7f;--gold:#ffc83d;--ink:#1a1230;--deep:#24183d;--yel:#f4d235;--org:#ef7a26;--rose:#e8456b;--sky:#33a8dc;--grn:#2fae3f;--wine:#8c2233;--paper:#fff8ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+nav{display:flex;align-items:center;gap:14px;padding:12px max(5vw,16px);flex-wrap:wrap;position:relative;z-index:2}
+nav .logo{font:800 20px Unbounded,sans-serif;text-decoration:none;color:var(--ink)}
+nav .logo b{color:var(--yel);font-weight:400}
+nav span{margin-left:auto;font-weight:600;font-size:15px}
+
+/* hero dawn */
+.hero{position:relative;overflow:hidden;background:var(--teal);color:var(--ink);display:flex;flex-direction:column}
+.hero .txt{position:relative;z-index:2;padding:clamp(24px,5vw,64px) max(5vw,16px) 0;max-width:1240px;margin-inline:auto;width:100%}
+.hero h1{font-size:clamp(44px,8vw,104px);line-height:.98;max-width:11ch}
+.hero p{font-size:clamp(18px,2vw,22px);font-weight:600;max-width:36ch;margin:16px 0 0}
+.scene{display:block;width:100%;height:clamp(170px,30vw,360px);margin-top:clamp(8px,2vw,24px)}
+.rip path{animation:pulse 3s ease-in-out infinite alternate}.rip path:nth-child(2){animation-delay:.4s}.rip path:nth-child(3){animation-delay:.8s}
+@keyframes pulse{to{opacity:.55}}
+
+/* workbench */
+.bench h2{font-size:clamp(38px,5vw,52px)}
+.lede{font-size:18px;max-width:60ch;margin:8px 0 28px;opacity:.92}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.app{background:var(--deep);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.app .art{height:170px;display:grid;place-items:center;background:var(--c)}
+.app .art svg{height:120px;width:auto}
+.app .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.app h3{font-size:clamp(24px,2.4vw,30px);color:var(--c)}
+.app p{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
+.meta .new{background:var(--yel);color:var(--ink)}
+.dl{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:999px;background:var(--c);color:var(--ink);font:800 18px "DM Sans",sans-serif;text-decoration:none}
+.dl:hover{filter:brightness(1.1)}
+.dl svg{width:20px;height:20px}
+.tip{font-size:14px;opacity:.8;margin-top:18px}
+
+/* coming */
+.next{background:var(--paper);color:var(--ink)}
+.coming{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.coming h2{font-size:clamp(40px,6vw,64px)}
+.coming p{font-size:18px;max-width:52ch}
+.rooms{display:grid;gap:8px}
+.room{display:flex;align-items:center;gap:14px;border-radius:16px;padding:12px 16px;background:var(--c);color:var(--ink);font-weight:600}
+.room b{font:800 22px Unbounded,sans-serif;width:1.2em;text-align:center}
+.status{display:inline-block;margin-top:6px;padding:6px 14px;border-radius:999px;background:var(--ink);color:var(--yel);font-weight:800}
+.credit{font-size:15px;margin-top:14px}
+
+/* talk */
+.talk{background:var(--sky);color:var(--ink)}
+.talk h2{font-size:clamp(32px,4vw,46px)}
+#fb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:860px}
+#fb textarea{grid-column:1/-1}
+#fb select,#fb textarea{font:16px "DM Sans",sans-serif;min-height:52px;border-radius:14px;border:3px solid var(--ink);background:#fff;color:var(--ink);padding:10px 14px}
+.send{grid-column:1/-1;justify-self:start;min-height:54px;padding:0 34px;border:0;border-radius:999px;background:var(--ink);color:var(--yel);font:800 18px "DM Sans",sans-serif;cursor:pointer}
+.or{font-weight:600;margin-top:14px}
+@media(max-width:600px){#fb{grid-template-columns:minmax(0,1fr)}}
+footer{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;font-weight:600}
+footer .big{font:800 24px Unbounded,sans-serif}
+@media(max-width:900px){.apps{grid-template-columns:minmax(0,1fr)}.coming{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <nav><a class="logo" href="/"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" style="vertical-align:-6px;margin-right:8px"><g fill="none" stroke-width="7"><path d="M6 40a18 18 0 0 1 18 18" stroke="#ffc83d"/><path d="M6 26a32 32 0 0 1 32 32" stroke="#e8456b"/><path d="M6 12a46 46 0 0 1 46 46" stroke="#7a2a7f"/></g><circle cx="6" cy="58" r="6" fill="#1a1230"/></svg>Sculptasonic</a><span>Free tools for sculpting sound</span></nav>
+ <div class="txt">
+  <h1>Sonic sculpture tools</h1>
+  <p>The tools I'm building to shape sound. Free for anyone who makes music. Download, play, tell me what you think. Gio</p>
+ </div>
+ <svg class="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><g class="rip" fill="none" stroke-width="56"><path d="M0 240a120 120 0 0 1 120 120" stroke="#ffc83d"/><path d="M0 130a230 230 0 0 1 230 230" stroke="#e8456b"/><path d="M0 20a340 340 0 0 1 340 340" stroke="#7a2a7f"/></g><circle cx="0" cy="360" r="60" fill="#1a1230"/><g fill="#1a1230" opacity=".9"><rect x="520" y="250" width="14" height="110" rx="7"/><rect x="550" y="200" width="14" height="160" rx="7"/><rect x="580" y="270" width="14" height="90" rx="7"/><rect x="610" y="160" width="14" height="200" rx="7"/><rect x="640" y="230" width="14" height="130" rx="7"/><rect x="670" y="120" width="14" height="240" rx="7"/><rect x="700" y="210" width="14" height="150" rx="7"/><rect x="730" y="260" width="14" height="100" rx="7"/><rect x="760" y="180" width="14" height="180" rx="7"/><rect x="790" y="240" width="14" height="120" rx="7"/><rect x="820" y="140" width="14" height="220" rx="7"/><rect x="850" y="220" width="14" height="140" rx="7"/><rect x="880" y="280" width="14" height="80" rx="7"/><rect x="910" y="190" width="14" height="170" rx="7"/><rect x="940" y="250" width="14" height="110" rx="7"/><rect x="970" y="300" width="14" height="60" rx="7"/></g></svg>
+</header>
+
+<section class="band bench" id="work">
+ <div class="wrap">
+  <h2>On the workbench</h2>
+  <p class="lede">Three apps for Mac, ready today. Each one is a gift. No account, no sign-up.</p>
+  <div class="apps" id="apps"></div>
+  <p class="tip">First time opening? If your Mac asks, right-click the app and choose Open.</p>
+ </div>
+</section>
+
+<section class="band next">
+ <div class="wrap coming">
+  <div>
+   <h2>Next: GIOSOUND Studio</h2>
+   <p>Not a DAW that does a thousand things. You walk into a producer's own studio and make music with them. LEA, the Life Experience Algorithm, runs through it like blood flow. It listens and collaborates. It never tells you how it's done.</p>
+   <span class="status">Being built now</span>
+   <p class="credit">Started from D4WN, the free open-source DAW by SWTDR34MZ. Thank you. Built in the open the same way.</p>
+  </div>
+  <div class="rooms" id="rooms"></div>
+ </div>
+</section>
+
+<section class="band talk" id="help">
+ <div class="wrap">
+  <h2>Something not working? Tell me.</h2>
+  <p class="lede" style="opacity:1">Pick the app, pick what happened, write a line. It goes straight to the team that fixes it.</p>
+  <form id="fb">
+   <select id="fb-app" aria-label="Which app"><option>Audio Bubble Basic</option><option>Audio Bubble Learn</option><option>Synth Player</option><option>This page</option></select>
+   <select id="fb-kind" aria-label="What happened"><option>Something broke</option><option>It won't open</option><option>An idea</option><option>A correction</option><option>I love it</option></select>
+   <textarea id="fb-msg" rows="3" aria-label="Your message" placeholder="What happened? One line is fine."></textarea>
+   <button class="send" type="submit">Send</button>
+  </form>
+  <p class="or">Or email <a href="mailto:feedback@giosound.com">feedback@giosound.com</a></p>
+ </div>
+</section>
+
+<footer class="band">
+ <span class="big">Sculptasonic</span>
+ <span>Made by Gio · GIOSOUND</span>
+ <a href="https://giosound.com">giosound.com</a>
+</footer>
+
+<script>
+{
+const down='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>';
+const art={
+ bubble:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff8ec" opacity=".9"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1a1230" stroke-width="5"/><rect x="38" y="34" width="14" height="52" rx="7" fill="#1a1230"/><rect x="68" y="34" width="14" height="52" rx="7" fill="#1a1230"/><rect x="33" y="48" width="24" height="10" rx="4" fill="#ef7a26"/><rect x="63" y="62" width="24" height="10" rx="4" fill="#ef7a26"/><circle cx="40" cy="30" r="8" fill="#fff" opacity=".8"/></svg>',
+ learn:'<svg viewBox="0 0 140 120"><path d="M10 110 V48 L70 14 L130 48 V110Z" fill="#fff8ec"/><path d="M10 48 L70 14 L130 48" fill="none" stroke="#1a1230" stroke-width="6"/><rect x="28" y="60" width="84" height="30" rx="5" fill="#1a1230"/><g fill="#f4d235"><rect x="36" y="66" width="6" height="18" rx="3"/><rect x="48" y="70" width="6" height="14" rx="3"/><rect x="60" y="64" width="6" height="20" rx="3"/><rect x="72" y="72" width="6" height="12" rx="3"/><rect x="84" y="67" width="6" height="17" rx="3"/><rect x="96" y="70" width="6" height="14" rx="3"/></g><circle cx="70" cy="40" r="7" fill="#e8456b"/></svg>',
+ synth:'<svg viewBox="0 0 160 110"><rect x="6" y="14" width="148" height="86" rx="12" fill="#1a1230"/><g fill="#fff8ec"><rect x="18" y="58" width="15" height="34" rx="3"/><rect x="37" y="58" width="15" height="34" rx="3"/><rect x="56" y="58" width="15" height="34" rx="3"/><rect x="75" y="58" width="15" height="34" rx="3"/><rect x="94" y="58" width="15" height="34" rx="3"/><rect x="113" y="58" width="15" height="34" rx="3"/><rect x="132" y="58" width="12" height="34" rx="3"/></g><g fill="#1a1230"><rect x="29" y="58" width="10" height="20" rx="2"/><rect x="48" y="58" width="10" height="20" rx="2"/><rect x="86" y="58" width="10" height="20" rx="2"/><rect x="105" y="58" width="10" height="20" rx="2"/><rect x="124" y="58" width="10" height="20" rx="2"/></g><circle cx="30" cy="34" r="10" fill="#f4d235"/><circle cx="60" cy="34" r="10" fill="#ef7a26"/><circle cx="90" cy="34" r="10" fill="#33a8dc"/><rect x="110" y="26" width="34" height="16" rx="4" fill="#2fae3f"/></svg>'};
+const apps=[
+ {n:"Audio Bubble Basic",c:"var(--org)",a:"bubble",d:"Your audio in and out, rock solid. One remote for your Mac's sound, with nothing in the way.",m:["Free","Mac","1.5 MB"],f:"Audio-Bubble-Basic.zip",tag:"New"},
+ {n:"Audio Bubble Learn",c:"var(--yel)",a:"learn",d:"Step into the great studios. Their sound, their gear, their stories. Send me corrections and I'll add them.",m:["Free","Mac","1.5 MB"],f:"Audio-Bubble-Learn.zip",tag:"New"},
+ {n:"Synth Player",c:"var(--sky)",a:"synth",d:"Play any synth on your Mac instantly, with grooves under your fingers. No DAW, no setup.",m:["Free","Mac","Version 3.9","2.7 MB"],f:"Giosound-Synth-Player.zip"}];
+document.getElementById('apps').innerHTML=apps.map(x=>`<article class="app" style="--c:${x.c}"><div class="art">${art[x.a]}</div><div class="body"><h3>${x.n}</h3><div class="meta">${x.tag?`<span class="new">${x.tag}</span>`:''}${x.m.map(s=>`<span>${s}</span>`).join('')}</div><p>${x.d}</p><a class="dl" href="../downloads/${x.f}" download>${down}Download</a></div></article>`).join('');
+const rooms=[["1","Bogotá","var(--yel)"],["2","Viareggio","var(--sky)"],["3","Gainesville","var(--grn)"],["4","New Orleans","var(--org)"],["5","Hollywood","var(--rose)"],["6","Now","var(--paper)"]];
+document.getElementById('rooms').innerHTML=rooms.map(([n,t,c])=>`<div class="room" style="--c:${c}${c=='var(--paper)'?';border:3px solid var(--ink)':''}"><b>${n}</b>${t}</div>`).join('');
+document.getElementById('fb').addEventListener('submit',e=>{e.preventDefault();const a=document.getElementById('fb-app').value,k=document.getElementById('fb-kind').value,m=document.getElementById('fb-msg').value;location.href='mailto:feedback@giosound.com?subject='+encodeURIComponent(a+': '+k)+'&body='+encodeURIComponent(m+'\n\n('+navigator.userAgent+')');});
+}
+</script>
+</body>
+</html>

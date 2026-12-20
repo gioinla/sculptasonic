@@ -50,6 +50,19 @@ nav span{margin-left:auto;font-weight:600;font-size:15px}
 .tip{font-size:17px;margin-top:20px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.1);max-width:760px}
 
 /* coming */
+.thanks{background:var(--gold,#ffc83d);color:var(--ink)}
+.thanks h2{font-size:clamp(34px,5vw,56px)}
+.thanks .lede{opacity:1}
+.grp{font-size:20px;margin:28px 0 12px}
+.cr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cr a{display:block;text-decoration:none;background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:16px 18px}
+.cr a:hover{background:#fff}
+.cr b{display:block;font:800 19px Unbounded,sans-serif;margin-bottom:4px}
+.cr span{display:block;font-size:16px}
+.cr i{display:block;font-style:normal;font-weight:800;margin-top:8px;text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:800;text-decoration:none}
+.chips a:hover{background:var(--plum,#7a2a7f)}
 .next{background:var(--paper);color:var(--ink)}
 .coming{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .coming h2{font-size:clamp(40px,6vw,64px)}
@@ -78,7 +91,7 @@ footer .big{font:800 24px Unbounded,sans-serif}
 <body>
 
 <header class="hero">
- <nav><a class="logo" href="/"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" style="vertical-align:-6px;margin-right:8px"><g fill="none" stroke-width="7"><path d="M6 40a18 18 0 0 1 18 18" stroke="#ffc83d"/><path d="M6 26a32 32 0 0 1 32 32" stroke="#e8456b"/><path d="M6 12a46 46 0 0 1 46 46" stroke="#7a2a7f"/></g><circle cx="6" cy="58" r="6" fill="#1a1230"/></svg>Sculptasonic</a><span>Free tools for sculpting sound</span></nav>
+ <nav><a class="logo" href="/"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" style="vertical-align:-6px;margin-right:8px"><g fill="none" stroke-width="7"><path d="M6 40a18 18 0 0 1 18 18" stroke="#ffc83d"/><path d="M6 26a32 32 0 0 1 32 32" stroke="#e8456b"/><path d="M6 12a46 46 0 0 1 46 46" stroke="#7a2a7f"/></g><circle cx="6" cy="58" r="6" fill="#1a1230"/></svg>Sculptasonic</a><a href="#credits" style="margin-left:auto;font-weight:800">Thank you to</a></nav>
  <div class="txt">
   <h1>Sonic sculpture tools</h1>
   <p>The tools I'm building to shape sound. Free for anyone who makes music. Download, play, tell me what you think. Gio</p>
@@ -95,6 +108,18 @@ footer .big{font:800 24px Unbounded,sans-serif}
  </div>
 </section>
 
+<section class="band thanks" id="credits">
+ <div class="wrap">
+  <h2>Built on the work of</h2>
+  <p class="lede">Nothing here comes from nowhere. These people made it possible. Thank you. Go see their work.</p>
+  <h3 class="grp">Inside the apps</h3>
+  <div class="cr" id="cr1"></div>
+  <h3 class="grp">The stories in Audio Bubble Learn</h3>
+  <div class="cr" id="cr2"></div>
+  <h3 class="grp">Free instruments Synth Player opens, straight from each maker</h3>
+  <div class="chips" id="cr3"></div>
+ </div>
+</section>
 <section class="band next">
  <div class="wrap coming">
   <div>
@@ -141,6 +166,12 @@ const apps=[
 document.getElementById('apps').innerHTML=apps.map(x=>`<article class="app" style="--c:${x.c}"><div class="art">${art[x.a]}</div><div class="body"><h3>${x.n}</h3><div class="meta">${x.tag?`<span class="new">${x.tag}</span>`:''}${x.m.map(s=>`<span>${s}</span>`).join('')}</div><p>${x.d}</p><a class="dl" href="../downloads/${x.f}" download>${down}Download</a></div></article>`).join('');
 const rooms=[["1","Bogotá","var(--yel)"],["2","Viareggio","var(--sky)"],["3","Gainesville","var(--grn)"],["4","New Orleans","var(--org)"],["5","Hollywood","var(--rose)"],["6","Now","var(--paper)"]];
 document.getElementById('rooms').innerHTML=rooms.map(([n,t,c])=>`<div class="room" style="--c:${c}${c=='var(--paper)'?';border:3px solid var(--ink)':''}"><b>${n}</b>${t}</div>`).join('');
+const C1=[["SWTDR34MZ","T000R!, KONSEQUENT 73, SUEDPOL 1A and the P0RT4L installer in Synth Player. His free D4WN DAW is where GIOSOUND Studio starts.","https://github.com/swtdr34mz-afk"],["Airwindows · Chris Johnson","The EQ, compressor, console color and safety clip in Audio Bubble and Synth Player. MIT license.","https://www.airwindows.com/"],["BlackHole · Existential Audio","The optional Audio Bubble Mic virtual device. GPL-3.0.","https://github.com/ExistentialAudio/BlackHole"],["Wikipedia and Wikimedia Commons","Summaries and pictures in the Learn drawers. You can turn this off in the menu.","https://www.wikipedia.org/"]];
+const C2=[["Robert Margouleff","Shaping Sounds, his memoir with Jim Reilly (Jawbone Press). Gio engineered and produced the audiobook. Read the book.","https://www.jawbonepress.com/"],["Mr. Bonzai · David Goggin","Studio Life: The Other Side of the Tracks and Faces of Music.","https://en.wikipedia.org/wiki/Mr._Bonzai"],["The music press","SHOOT, Mix, Sound On Sound and Tape Op, cited on each studio card.","https://www.soundonsound.com/"]];
+const C3=[["Surge XT","https://surge-synthesizer.github.io/"],["Vital","https://vital.audio/"],["Dexed","https://asb2m10.github.io/dexed/"],["OB-Xd · discoDSP","https://www.discodsp.com/obxd/"],["Helm · Matt Tytel","https://tytel.org/helm/"],["TAL-NoiseMaker","https://tal-software.com/products/tal-noisemaker"],["TyrellN6 · u-he","https://u-he.com/products/tyrelln6/"],["Valhalla DSP","https://valhalladsp.com/demos-downloads/"],["Spitfire LABS","https://labs.spitfireaudio.com/"],["Decent Sampler","https://store.decentsamples.com/downloads/decent-sampler/versions"],["Kilohearts Essentials","https://kilohearts.com/products/kilohearts_essentials"],["Blue Cat Audio","https://www.bluecataudio.com/Products/Bundle_FreewarePack/"],["Analog Obsession","https://www.patreon.com/analogobsession"],["Fullbucket Music","https://www.fullbucket.de/music/"],["ChowDSP","https://chowdsp.com"],["JC303 · midilab","https://github.com/midilab/jc303"],["Resonarium","https://github.com/gabrielsoule/resonarium"],["Sitala · Decomposer","https://decomposer.de/sitala/"],["DSP56300 emulation","https://dsp56300.com"],["Frohmager · Ohm Force","https://ohmforce.com/products/frohmager"],["Relic · Riverflux","https://riverfluxaudio.gumroad.com/l/Relic"],["MS2000R emu","https://github.com/Tuth/ms2000r-emu"],["Knightsnare","https://knightsnare.com"],["Lemus","https://lemusdev.org"]];
+document.getElementById('cr1').innerHTML=C1.map(([n,d,u])=>`<a href="${u}"><b>${n}</b><span>${d}</span><i>Visit</i></a>`).join('');
+document.getElementById('cr2').innerHTML=C2.map(([n,d,u])=>`<a href="${u}"><b>${n}</b><span>${d}</span><i>Visit</i></a>`).join('');
+document.getElementById('cr3').innerHTML=C3.map(([n,u])=>`<a href="${u}">${n}</a>`).join('');
 document.getElementById('fb').addEventListener('submit',e=>{e.preventDefault();const a=document.getElementById('fb-app').value,k=document.getElementById('fb-kind').value,m=document.getElementById('fb-msg').value;location.href='mailto:feedback@giosound.com?subject='+encodeURIComponent(a+': '+k)+'&body='+encodeURIComponent(m+'\n\n('+navigator.userAgent+')');});
 }
 </script>

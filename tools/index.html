@@ -34,9 +34,13 @@ nav span{margin-left:auto;font-weight:600;font-size:15px}
 /* workbench */
 .bench h2{font-size:clamp(38px,5vw,52px)}
 .lede{font-size:18px;max-width:60ch;margin:8px 0 28px;opacity:.92}
-.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .app{background:var(--deep);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
 .app .art{height:170px;display:grid;place-items:center;background:var(--c)}
+.watch-art{border:0;width:100%;cursor:pointer;position:relative;padding:0}
+.play{position:absolute;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--paper);transition:transform .2s}
+.play::after{content:'';position:absolute;left:22px;top:17px;border-left:18px solid var(--paper);border-block:11px solid transparent}
+.watch-art:hover .play{transform:scale(1.12)}
 .app .art svg{height:120px;width:auto}
 .app .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .app h3{font-size:clamp(24px,2.4vw,30px);color:var(--c)}
@@ -47,6 +51,14 @@ nav span{margin-left:auto;font-weight:600;font-size:15px}
 .dl{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:999px;background:var(--c);color:var(--ink);font:800 18px "DM Sans",sans-serif;text-decoration:none}
 .dl:hover{filter:brightness(1.1)}
 .dl svg{width:20px;height:20px}
+.watch{min-height:48px;border-radius:999px;border:3px solid var(--c);background:transparent;color:var(--paper);font:800 16px "DM Sans",sans-serif;cursor:pointer}
+.watch:hover{background:rgba(255,255,255,.08)}
+.dl.soon{background:rgba(255,255,255,.12);color:var(--paper)}
+dialog{border:0;border-radius:20px;padding:0;background:#000;width:min(960px,94vw)}
+dialog::backdrop{background:rgba(10,6,24,.85)}
+dialog video{display:block;width:100%}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--ink);color:var(--paper);font-weight:800}
+dialog .bar button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--yel);color:var(--ink);font:800 16px "DM Sans",sans-serif;cursor:pointer}
 .tip{font-size:17px;margin-top:20px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.1);max-width:760px}
 
 /* coming */
@@ -102,7 +114,7 @@ footer .big{font:800 24px Unbounded,sans-serif}
 <section class="band bench" id="work">
  <div class="wrap">
   <h2>On the workbench</h2>
-  <p class="lede">Three apps for Mac, ready today. Each one is a gift. No account, no sign-up.</p>
+  <p class="lede">Free apps for Mac, ready today. Each one is a gift. No account, no sign-up.</p>
   <div class="apps" id="apps"></div>
   <p class="tip"><b>First time opening:</b> right-click the app, choose <b>Open</b>, then <b>Open</b> again. Your Mac asks once because these free apps aren't from the App Store.</p>
  </div>
@@ -137,7 +149,7 @@ footer .big{font:800 24px Unbounded,sans-serif}
   <h2>Something not working? Tell me.</h2>
   <p class="lede" style="opacity:1">Pick the app, pick what happened, write a line. It goes straight to the team that fixes it.</p>
   <form id="fb">
-   <select id="fb-app" aria-label="Which app"><option>Audio Bubble Basic</option><option>Audio Bubble Learn</option><option>Synth Player</option><option>This page</option></select>
+   <select id="fb-app" aria-label="Which app"><option>Audio Bubble Basic</option><option>Audio Bubble Learn</option><option>Synth Player</option><option>Giosound Launcher</option><option>This page</option></select>
    <select id="fb-kind" aria-label="What happened"><option>Something broke</option><option>It won't open</option><option>An idea</option><option>A correction</option><option>I love it</option></select>
    <textarea id="fb-msg" rows="3" aria-label="Your message" placeholder="What happened? One line is fine."></textarea>
    <button class="send" type="submit">Send</button>
@@ -146,6 +158,7 @@ footer .big{font:800 24px Unbounded,sans-serif}
  </div>
 </section>
 
+<dialog id="vd"><div class="bar"><span id="vt"></span><button id="vx">Close</button></div><video id="vv" controls playsinline preload="none"></video></dialog>
 <footer class="band">
  <span class="big">Sculptasonic</span>
  <span>Made by Gio · GIOSOUND</span>
@@ -158,14 +171,17 @@ const down='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const art={
  bubble:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff8ec" opacity=".9"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1a1230" stroke-width="5"/><rect x="38" y="34" width="14" height="52" rx="7" fill="#1a1230"/><rect x="68" y="34" width="14" height="52" rx="7" fill="#1a1230"/><rect x="33" y="48" width="24" height="10" rx="4" fill="#ef7a26"/><rect x="63" y="62" width="24" height="10" rx="4" fill="#ef7a26"/><circle cx="40" cy="30" r="8" fill="#fff" opacity=".8"/></svg>',
  learn:'<svg viewBox="0 0 140 120"><path d="M10 110 V48 L70 14 L130 48 V110Z" fill="#fff8ec"/><path d="M10 48 L70 14 L130 48" fill="none" stroke="#1a1230" stroke-width="6"/><rect x="28" y="60" width="84" height="30" rx="5" fill="#1a1230"/><g fill="#f4d235"><rect x="36" y="66" width="6" height="18" rx="3"/><rect x="48" y="70" width="6" height="14" rx="3"/><rect x="60" y="64" width="6" height="20" rx="3"/><rect x="72" y="72" width="6" height="12" rx="3"/><rect x="84" y="67" width="6" height="17" rx="3"/><rect x="96" y="70" width="6" height="14" rx="3"/></g><circle cx="70" cy="40" r="7" fill="#e8456b"/></svg>',
+ launch:'<svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" rx="18" fill="#1a1230"/><g><rect x="22" y="22" width="34" height="34" rx="8" fill="#ffc83d"/><rect x="64" y="22" width="34" height="34" rx="8" fill="#e8456b"/><rect x="22" y="64" width="34" height="34" rx="8" fill="#33a8dc"/><rect x="64" y="64" width="34" height="34" rx="8" fill="#fff8ec"/></g><path d="M74 72l16 9-16 9z" fill="#1a1230"/></svg>',
  synth:'<svg viewBox="0 0 160 110"><rect x="6" y="14" width="148" height="86" rx="12" fill="#1a1230"/><g fill="#fff8ec"><rect x="18" y="58" width="15" height="34" rx="3"/><rect x="37" y="58" width="15" height="34" rx="3"/><rect x="56" y="58" width="15" height="34" rx="3"/><rect x="75" y="58" width="15" height="34" rx="3"/><rect x="94" y="58" width="15" height="34" rx="3"/><rect x="113" y="58" width="15" height="34" rx="3"/><rect x="132" y="58" width="12" height="34" rx="3"/></g><g fill="#1a1230"><rect x="29" y="58" width="10" height="20" rx="2"/><rect x="48" y="58" width="10" height="20" rx="2"/><rect x="86" y="58" width="10" height="20" rx="2"/><rect x="105" y="58" width="10" height="20" rx="2"/><rect x="124" y="58" width="10" height="20" rx="2"/></g><circle cx="30" cy="34" r="10" fill="#f4d235"/><circle cx="60" cy="34" r="10" fill="#ef7a26"/><circle cx="90" cy="34" r="10" fill="#33a8dc"/><rect x="110" y="26" width="34" height="16" rx="4" fill="#2fae3f"/></svg>'};
 const apps=[
- {n:"Audio Bubble Basic",c:"var(--org)",a:"bubble",d:"Your audio in and out, rock solid. One remote for your Mac's sound, with nothing in the way. Never goes online.",m:["Free","Mac","Version 1.4","1.6 MB"],f:"Audio-Bubble-Basic.zip",tag:"New"},
- {n:"Audio Bubble Learn",c:"var(--yel)",a:"learn",d:"Step into the great studios. Their sound, their gear, their stories. Send me corrections and I'll add them. Shows pictures and summaries from Wikipedia (turn this off in the menu).",m:["Free","Mac","Version 1.4","1.7 MB"],f:"Audio-Bubble-Learn.zip",tag:"New"},
- {n:"Synth Player",c:"var(--sky)",a:"synth",d:"Play any synth on your Mac instantly, with grooves under your fingers. No DAW, no setup.",m:["Free","Mac","Version 3.10.1","2.7 MB"],f:"Giosound-Synth-Player.zip"}];
-document.getElementById('apps').innerHTML=apps.map(x=>`<article class="app" style="--c:${x.c}"><div class="art">${art[x.a]}</div><div class="body"><h3>${x.n}</h3><div class="meta">${x.tag?`<span class="new">${x.tag}</span>`:''}${x.m.map(s=>`<span>${s}</span>`).join('')}</div><p>${x.d}</p><a class="dl" href="../downloads/${x.f}" download>${down}Download</a></div></article>`).join('');
+ {n:"Audio Bubble Basic",c:"var(--org)",a:"bubble",d:"Your audio in and out, rock solid. One remote for your Mac's sound, with nothing in the way. Never goes online.",m:["Free","Mac","Version 1.4","1.6 MB"],f:"Audio-Bubble-Basic.zip",tag:"New",v:"Audio-Bubble-Basic-explainer.mp4",t:"2 min"},
+ {n:"Audio Bubble Learn",c:"var(--yel)",a:"learn",d:"Step into the great studios. Their sound, their gear, their stories. Send me corrections and I'll add them. Shows pictures and summaries from Wikipedia (turn this off in the menu).",m:["Free","Mac","Version 1.4","1.7 MB"],f:"Audio-Bubble-Learn.zip",tag:"New",v:"Audio-Bubble-Learn-explainer.mp4",t:"2 min"},
+ {n:"Synth Player",c:"var(--sky)",a:"synth",d:"Play any synth on your Mac instantly, with grooves under your fingers. No DAW, no setup.",m:["Free","Mac","Version 3.10.1","2.7 MB"],f:"Giosound-Synth-Player.zip",v:"Synth-Player-explainer.mp4",t:"3 min"},
+ {n:"Giosound Launcher",c:"var(--grn)",a:"launch",d:"One home for all the synths and tools. Open it, pick a sound, play.",m:["Free","Mac"],f:"",v:"Giosound-Launcher-explainer.mp4",t:"2 min"}];
+document.getElementById('apps').innerHTML=apps.map(x=>`<article class="app" style="--c:${x.c}">${x.v?`<button class="art watch-art" data-v="${x.v}" data-n="${x.n}" aria-label="Play the ${x.n} video">${art[x.a]}<span class="play" aria-hidden="true"></span></button>`:`<div class="art">${art[x.a]}</div>`}<div class="body"><h3>${x.n}</h3><div class="meta">${x.tag?`<span class="new">${x.tag}</span>`:''}${x.m.map(s=>`<span>${s}</span>`).join('')}</div><p>${x.d}</p>${x.v?`<button class="watch" data-v="${x.v}" data-n="${x.n}">▶ Watch · ${x.t}</button>`:''}${x.f?`<a class="dl" href="../downloads/${x.f}" download>${down}Download</a>`:`<span class="dl soon">Download coming soon</span>`}</div></article>`).join('');
 const rooms=[["1","Bogotá","var(--yel)"],["2","Viareggio","var(--sky)"],["3","Gainesville","var(--grn)"],["4","New Orleans","var(--org)"],["5","Hollywood","var(--rose)"],["6","Now","var(--paper)"]];
 document.getElementById('rooms').innerHTML=rooms.map(([n,t,c])=>`<div class="room" style="--c:${c}${c=='var(--paper)'?';border:3px solid var(--ink)':''}"><b>${n}</b>${t}</div>`).join('');
+const vd=document.getElementById('vd'),vv=document.getElementById('vv');document.querySelectorAll('.watch,.watch-art').forEach(b=>b.addEventListener('click',()=>{vv.src='../videos/'+b.dataset.v;document.getElementById('vt').textContent=b.dataset.n;vd.showModal();vv.play().catch(()=>{})}));const shut=()=>{vv.pause();vd.close()};document.getElementById('vx').addEventListener('click',shut);vd.addEventListener('close',()=>vv.pause());
 const C1=[["SWTDR34MZ","T000R!, KONSEQUENT 73, SUEDPOL 1A and the P0RT4L installer in Synth Player. His free D4WN DAW is where GIOSOUND Studio starts.","https://github.com/swtdr34mz-afk"],["Airwindows · Chris Johnson","The EQ, compressor, console color and safety clip in Audio Bubble and Synth Player. MIT license.","https://www.airwindows.com/"],["BlackHole · Existential Audio","The optional Audio Bubble Mic virtual device. GPL-3.0.","https://github.com/ExistentialAudio/BlackHole"],["Wikipedia and Wikimedia Commons","Summaries and pictures in the Learn drawers. You can turn this off in the menu.","https://www.wikipedia.org/"]];
 const C2=[["Robert Margouleff","Shaping Sounds, his memoir with Jim Reilly (Jawbone Press). Gio engineered and produced the audiobook. Read the book.","https://www.jawbonepress.com/"],["Mr. Bonzai · David Goggin","Studio Life: The Other Side of the Tracks and Faces of Music.","https://en.wikipedia.org/wiki/Mr._Bonzai"],["The music press","SHOOT, Mix, Sound On Sound and Tape Op, cited on each studio card.","https://www.soundonsound.com/"]];
 const C3=[["Surge XT","https://surge-synthesizer.github.io/"],["Vital","https://vital.audio/"],["Dexed","https://asb2m10.github.io/dexed/"],["OB-Xd · discoDSP","https://www.discodsp.com/obxd/"],["Helm · Matt Tytel","https://tytel.org/helm/"],["TAL-NoiseMaker","https://tal-software.com/products/tal-noisemaker"],["TyrellN6 · u-he","https://u-he.com/products/tyrelln6/"],["Valhalla DSP","https://valhalladsp.com/demos-downloads/"],["Spitfire LABS","https://labs.spitfireaudio.com/"],["Decent Sampler","https://store.decentsamples.com/downloads/decent-sampler/versions"],["Kilohearts Essentials","https://kilohearts.com/products/kilohearts_essentials"],["Blue Cat Audio","https://www.bluecataudio.com/Products/Bundle_FreewarePack/"],["Analog Obsession","https://www.patreon.com/analogobsession"],["Fullbucket Music","https://www.fullbucket.de/music/"],["ChowDSP","https://chowdsp.com"],["JC303 · midilab","https://github.com/midilab/jc303"],["Resonarium","https://github.com/gabrielsoule/resonarium"],["Sitala · Decomposer","https://decomposer.de/sitala/"],["DSP56300 emulation","https://dsp56300.com"],["Frohmager · Ohm Force","https://ohmforce.com/products/frohmager"],["Relic · Riverflux","https://riverfluxaudio.gumroad.com/l/Relic"],["MS2000R emu","https://github.com/Tuth/ms2000r-emu"],["Knightsnare","https://knightsnare.com"],["Lemus","https://lemusdev.org"]];

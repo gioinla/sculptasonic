@@ -1,7 +1,7 @@
 {
- "version": "3.10.2",
- "build": 44,
- "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.10.2.zip",
- "signature": "++h+7vJ8D1sfC/u/ZOEuOKh2GqyxAH5vnYSzI/kaJbOS0xiGAeDDvAOC4FEDSWJlArQYSAIxqdhvZxofV5FHCA==",
- "notes": "Updates itself from now on. Clicking a synth in the launcher opens just that synth with a keyboard. The window fits your screen. Help > Send Feedback."
+ "version": "3.10.3",
+ "build": 45,
+ "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.10.3.zip",
+ "signature": "tIWHRW3UpHxbgnR+o7LobcziDP2kGUuAV54A5byyGye0H+TTGKMcWl0lbUXWCcosllJBwPDSYo9mg0d434XnAA==",
+ "notes": "Free instruments list checked: Spitfire LABS removed (it ended Oct 31, 2026), Sitala marked free at 1.0 only, The Usual Suspects emulators link to their current downloads."
 }

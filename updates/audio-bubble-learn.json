@@ -1,8 +1,8 @@
 {
-  "build" : 10,
-  "notes" : "Music Stores, M'Bila and Elumba, playable gear drawers, share your story on every slide, drawers on link click, calibrated mic and bus.",
-  "sha256" : "e2743af6c0586ecb3ee75d180525e59f4b3dd87d9e38c4d53450328989abde4a",
-  "signature" : "bZOc+kR8G3YUlX75cDG9NkYTnpbZtT8gP0pOo9AjAMBem\/4WVCpMHGSPdddyeRIbRsBvm77iYWsJyNkkteHPDQ==",
+  "build" : 11,
+  "notes" : "Sea-Saint correction, Music Stores, M'Bila and Elumba, playable gear drawers, share your story on every slide.",
+  "sha256" : "1555dcaf742882a0c8c9ca96e1cf5158844ec8756bc2f18919555fb257bc8b3f",
+  "signature" : "AowhOkyWmaSTd3rxDfKTj2QrI+RHYg1mFXu1K0G3u4CBGkfQUR08TMcjjxENwGtpES9jSKLVKQ+0Jxi4hyCoCg==",
   "url" : "https:\/\/sculptasonic.com\/updates\/Audio-Bubble-Learn-1.4.1.zip",
   "version" : "1.4.1"
 }

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synth Player · the picture manual</title>
+<meta name="claude:search" content="A picture manual for a free Mac synth app: thirteen wide glowing pages, each showing a real screenshot with numbered pins and a few words per button. Covers picking a sound, playing with laptop keys, one-click grooves, asking the AI helper for a band, keeping loops on pads, no-wrong-note modes, sending to a DAW and a keyboard cheat sheet. Night-sky look with light ribbons, like a slide deck user guide.">
+<meta name="description" content="Synth Player in pictures: every button, one page at a time. Free Mac app by Gio, beta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=DM+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--teal:#1fb5a8;--plum:#7a2a7f;--gold:#ffc83d;--night:#0b0818;--rose:#e8456b;--sky:#33a8dc;--grn:#2fae3f;--org:#ef7a26;--paper:#fff8ec;--glass:rgba(30,20,56,.66);--edge:rgba(255,248,236,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#2a1850 0%,transparent 60%),radial-gradient(900px 600px at -10% 40%,#0f3a43 0%,transparent 60%),var(--night);background-attachment:fixed;color:var(--paper);font:17px/1.4 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+#silk{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.8}
+body>*:not(#silk){position:relative;z-index:1}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em}
+
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(4vw,14px);background:rgba(11,8,24,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--edge)}
+.bar .logo{font:800 17px Unbounded,sans-serif;text-decoration:none;margin-right:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:800;text-decoration:none;border:1px solid var(--edge);background:rgba(255,255,255,.06)}
+.btn:hover{border-color:var(--gold);box-shadow:0 0 18px rgba(255,200,61,.35)}
+.btn.dl{background:var(--teal);color:var(--night);border-color:transparent;animation:ping 2.2s ease-out infinite}
+.blink{width:10px;height:10px;border-radius:50%;background:var(--night);animation:blink 1.1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(31,181,168,.6)}100%{box-shadow:0 0 0 20px rgba(31,181,168,0)}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* pages: drawn at 1600x900, scale with the window */
+.deck{max-width:1320px;margin:0 auto;padding:28px max(3vw,12px) 80px;display:grid;gap:34px}
+.page{container-type:inline-size;position:relative;aspect-ratio:16/9;border-radius:28px;background:var(--glass);border:1px solid var(--edge);box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.in{--u:calc(100cqw / 1600);position:absolute;inset:0;padding:calc(56*var(--u)) calc(70*var(--u));display:flex;flex-direction:column;gap:calc(26*var(--u));font-size:calc(26*var(--u))}
+.page::before{content:'';position:absolute;inset:auto -10% -40% auto;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c,var(--teal)) 40%,transparent),transparent 65%);opacity:.55;pointer-events:none}
+.hd{display:flex;align-items:baseline;gap:calc(22*var(--u))}
+.num{font:800 calc(24*var(--u)) Unbounded,sans-serif;color:var(--night);background:var(--c,var(--teal));border-radius:999px;padding:calc(8*var(--u)) calc(18*var(--u));box-shadow:0 0 calc(24*var(--u)) color-mix(in srgb,var(--c,var(--teal)) 70%,transparent);align-self:center}
+.hd h2{font-size:calc(64*var(--u))}
+.hd p{margin:0 0 0 auto;font-size:calc(28*var(--u));font-weight:600;color:#e6def2;text-align:right}
+.row{display:flex;gap:calc(40*var(--u));flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:calc(22*var(--u));min-height:0}
+
+/* screenshots with pins */
+.shot{position:relative;border-radius:calc(16*var(--u));box-shadow:0 0 0 1px var(--edge),0 calc(18*var(--u)) calc(40*var(--u)) rgba(0,0,0,.5)}
+.shot img{display:block;width:100%;height:auto;border-radius:inherit}
+.pin{position:absolute;width:0;height:0;z-index:2}
+.pin b{position:absolute;left:0;bottom:calc(12*var(--u));translate:-50% 0;font:800 calc(24*var(--u)) Unbounded,sans-serif;color:var(--night);background:var(--c,var(--gold));border-radius:999px;min-width:calc(46*var(--u));height:calc(46*var(--u));display:grid;place-items:center;padding:0 calc(10*var(--u));box-shadow:0 0 calc(18*var(--u)) var(--c,var(--gold)),0 calc(4*var(--u)) calc(10*var(--u)) rgba(0,0,0,.5);animation:pulse 2.4s ease-in-out infinite}
+.pin b::after{content:'';position:absolute;left:50%;top:100%;translate:-50% 0;border:calc(10*var(--u)) solid transparent;border-top-color:var(--c,var(--gold));border-bottom:0}
+.pin.lo b{bottom:auto;top:calc(12*var(--u))}
+.pin.lo b::after{top:auto;bottom:100%;border-top:0;border-bottom:calc(10*var(--u)) solid var(--c,var(--gold))}
+.strip .pin{top:0!important}.strip .pin.lo{top:100%!important}
+@keyframes pulse{50%{box-shadow:0 0 calc(34*var(--u)) var(--c,var(--gold)),0 calc(4*var(--u)) calc(10*var(--u)) rgba(0,0,0,.5)}}
+.leg.big{gap:calc(22*var(--u)) calc(26*var(--u))}
+.leg.big li{background:rgba(255,255,255,.05);border:1px solid var(--edge);border-radius:calc(20*var(--u));padding:calc(22*var(--u))}
+.leg.big strong{font-size:calc(36*var(--u));margin-bottom:calc(6*var(--u))}
+.leg.big span{font-size:calc(27*var(--u))}
+.leg.big i{min-width:calc(50*var(--u));height:calc(50*var(--u));font-size:calc(26*var(--u))}
+.zone{position:absolute;border:calc(4*var(--u)) solid var(--c);border-radius:calc(14*var(--u));background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:0 0 calc(22*var(--u)) var(--c)}
+.zone b{position:absolute;left:calc(14*var(--u));top:calc(12*var(--u));font:800 calc(28*var(--u)) Unbounded,sans-serif;background:var(--c);color:var(--night);padding:calc(6*var(--u)) calc(16*var(--u));border-radius:999px;white-space:nowrap}
+
+/* legend */
+.leg{list-style:none;margin:0;padding:0;display:grid;gap:calc(14*var(--u)) calc(30*var(--u));align-content:start}
+.leg li{display:grid;grid-template-columns:auto 1fr;gap:calc(14*var(--u));align-items:start;line-height:1.2}
+.leg i{font:800 calc(20*var(--u)) Unbounded,sans-serif;font-style:normal;color:var(--night);background:var(--c,var(--gold));border-radius:999px;min-width:calc(38*var(--u));height:calc(38*var(--u));display:grid;place-items:center;padding:0 calc(8*var(--u))}
+.leg strong{display:block;font-size:calc(27*var(--u))}
+.leg span{color:#ddd3ec;font-size:calc(23*var(--u))}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}
+kbd{font:800 .85em "DM Sans",sans-serif;display:inline-block;min-width:1.6em;text-align:center;padding:.08em .45em;border-radius:.35em;background:var(--paper);color:var(--night);box-shadow:0 .15em 0 #9a8fb0}
+.tip{font-size:calc(24*var(--u));color:#efe7f8;padding:calc(14*var(--u)) calc(22*var(--u));border-radius:calc(16*var(--u));border:1px dashed var(--edge);background:rgba(255,255,255,.04)}
+.tip b{color:var(--gold)}
+
+/* cover */
+.cover .in{justify-content:center}
+.kick{font:800 calc(22*var(--u)) Unbounded,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.cover h1{font-size:calc(150*var(--u));line-height:.92;background:linear-gradient(100deg,var(--paper) 0%,var(--paper) 35%,var(--gold) 48%,var(--rose) 56%,var(--paper) 70%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.cover .lede{font-size:calc(40*var(--u));font-weight:600;max-width:15ch;margin:0}
+.cover .art{position:absolute;right:calc(-60*var(--u));top:calc(120*var(--u));width:calc(900*var(--u));transform:perspective(1400px) rotateY(-16deg) rotateX(6deg);border-radius:calc(18*var(--u));box-shadow:0 0 0 1px var(--edge),0 calc(30*var(--u)) calc(80*var(--u)) rgba(0,0,0,.6),0 0 calc(80*var(--u)) rgba(51,168,220,.35)}
+.cover .left{position:relative;z-index:2;display:flex;flex-direction:column;gap:calc(26*var(--u));max-width:calc(720*var(--u))}
+.cbtns{display:flex;gap:calc(16*var(--u));flex-wrap:wrap}
+.cbtns .btn{min-height:calc(70*var(--u));font-size:calc(24*var(--u));padding:0 calc(28*var(--u))}
+.cbtns .blink{width:calc(14*var(--u));height:calc(14*var(--u))}
+.sticker{position:absolute;z-index:3;right:calc(70*var(--u));bottom:calc(60*var(--u));rotate:-6deg;background:var(--gold);color:var(--night);font:800 calc(24*var(--u))/1.25 "DM Sans",sans-serif;padding:calc(18*var(--u)) calc(26*var(--u));border-radius:calc(18*var(--u));box-shadow:0 calc(14*var(--u)) calc(30*var(--u)) rgba(0,0,0,.5)}
+.sticker em{display:block;font:800 calc(30*var(--u)) Unbounded,sans-serif;font-style:normal}
+.sticker small{display:block;font-size:calc(20*var(--u));opacity:.75;text-align:right}
+
+/* 3 steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(30*var(--u));flex:1}
+.step{border-radius:calc(24*var(--u));border:1px solid var(--edge);background:rgba(255,255,255,.04);padding:calc(30*var(--u));display:flex;flex-direction:column;gap:calc(18*var(--u));align-items:flex-start}
+.step .big{font:800 calc(90*var(--u)) Unbounded,sans-serif;color:var(--c);text-shadow:0 0 calc(30*var(--u)) var(--c);line-height:1}
+.step h3{font-size:calc(40*var(--u))}
+.step p{margin:0;color:#e2d9ef}
+.step .vis{margin-top:auto;width:100%}
+.keyrow{display:flex;gap:calc(8*var(--u))}
+.keyrow kbd{font-size:calc(34*var(--u))}
+.fakebtn{display:inline-flex;align-items:center;gap:calc(10*var(--u));background:#e8a84a;color:#2a1a05;font-weight:800;font-size:calc(30*var(--u));padding:calc(14*var(--u)) calc(24*var(--u));border-radius:calc(14*var(--u));box-shadow:0 0 calc(30*var(--u)) rgba(255,200,61,.5)}
+
+/* LEA */
+.ask{display:flex;align-items:center;gap:calc(20*var(--u))}
+.bub{position:relative;font-size:calc(34*var(--u));font-weight:800;background:var(--paper);color:var(--night);padding:calc(20*var(--u)) calc(30*var(--u));border-radius:calc(30*var(--u)) calc(30*var(--u)) calc(30*var(--u)) calc(6*var(--u))}
+.flow{display:grid;grid-template-columns:repeat(4,1fr) ;gap:calc(18*var(--u))}
+.pad{border-radius:calc(18*var(--u));padding:calc(18*var(--u));min-height:calc(150*var(--u));display:flex;flex-direction:column;justify-content:space-between;background:color-mix(in srgb,var(--c) 30%,#1d1730);border:calc(3*var(--u)) solid var(--c);box-shadow:0 0 calc(26*var(--u)) color-mix(in srgb,var(--c) 70%,transparent);opacity:.25;animation:fill 6s infinite}
+.pad small{font-size:calc(20*var(--u));opacity:.8}.pad strong{font:800 calc(30*var(--u)) Unbounded,sans-serif}
+.pad:nth-child(2){animation-delay:.5s}.pad:nth-child(3){animation-delay:1s}.pad:nth-child(4){animation-delay:1.5s}
+@keyframes fill{0%,8%{opacity:.25;transform:scale(.96)}14%,85%{opacity:1;transform:none}100%{opacity:.25}}
+.dest{display:flex;gap:calc(18*var(--u));flex-wrap:wrap}
+.dest span{font:800 calc(30*var(--u)) Unbounded,sans-serif;padding:calc(16*var(--u)) calc(28*var(--u));border-radius:999px;border:calc(3*var(--u)) solid var(--c);box-shadow:0 0 calc(22*var(--u)) var(--c)}
+.sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(18*var(--u)) calc(30*var(--u));flex:1;align-content:center}
+.sheet div{display:flex;align-items:center;gap:calc(18*var(--u));padding:calc(16*var(--u)) calc(20*var(--u));border-radius:calc(18*var(--u));background:rgba(255,255,255,.05);border:1px solid var(--edge)}
+.sheet kbd{font-size:calc(40*var(--u));white-space:nowrap}
+.sheet strong{font-size:calc(36*var(--u))}
+.sheet div{padding:calc(26*var(--u)) calc(26*var(--u))!important}
+.getrow{display:flex;align-items:center;gap:calc(28*var(--u))}
+.btn.big{min-height:calc(84*var(--u));font-size:calc(32*var(--u));padding:0 calc(36*var(--u))}
+.btn.big .blink{width:calc(16*var(--u));height:calc(16*var(--u))}
+.qr{width:calc(130*var(--u));height:auto;border-radius:calc(12*var(--u));margin-left:auto}
+.qrtxt{font-size:calc(24*var(--u));max-width:8em;color:#e2d9ef}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:calc(22*var(--u));color:#cfc4e0;margin-top:auto}
+
+/* phones: drop the 16:9 frame, stack everything */
+@media screen and (max-width:760px){
+ .page{aspect-ratio:auto}
+ .in{position:relative;--u:.62px;padding:26px 18px}
+ .row,.hd,.ask{flex-direction:column;align-items:stretch}
+ .hd p{margin:0;text-align:left}
+ .c2,.c3,.steps,.sheet,.flow{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr 1fr}
+ .cover .art{position:relative;right:auto;top:auto;width:100%;transform:none;margin-top:20px}
+ .sticker{position:relative;right:auto;bottom:auto;align-self:flex-start;margin-top:10px}
+ .leg strong{font-size:18px}.leg span{font-size:15px}
+ .row>.shot,.row>.col,.shot{flex:none!important;width:100%!important}
+ .cover h1{font-size:64px}
+ .bub{flex:none!important}
+ .hd{gap:8px}.num{align-self:flex-start}
+ .leg.c3[style*="repeat(5"]{grid-template-columns:1fr 1fr!important}
+ .getrow{flex-wrap:wrap}.qr{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* PDF */
+@page{size:1600px 900px;margin:0}
+@media print{
+ body{background:var(--night)}
+ #silk,.bar,.webonly{display:none!important}
+ .deck{max-width:none;padding:0;gap:0;display:block}
+ .page{width:1600px;height:900px;border-radius:0;border:0;box-shadow:none;break-after:page;backdrop-filter:none;-webkit-backdrop-filter:none;background:radial-gradient(900px 600px at 85% -10%,#2a1850 0%,transparent 60%),radial-gradient(800px 600px at -10% 60%,#0f3a43 0%,transparent 60%),#120d24}
+ *{animation:none!important}
+ .pad{opacity:1}
+ .cover h1{color:var(--paper);background:none}
+}
+</style>
+</head>
+<body>
+<canvas id="silk" aria-hidden="true"></canvas>
+
+<div class="bar">
+ <a class="logo" href="../">← Sculptasonic tools</a>
+ <a class="btn dl" href="https://sculptasonic.com/downloads/Giosound-Synth-Player.zip" download><span class="blink"></span>Download Synth Player</a>
+ <a class="btn" href="Synth-Player-picture-manual.pdf" download>Get this as a PDF</a>
+</div>
+
+<main class="deck">
+
+<!-- 1 cover -->
+<section class="page cover" style="--c:var(--sky)"><div class="in">
+ <div class="left">
+  <div class="kick">GIOSOUND · picture manual · beta</div>
+  <h1>Synth<br>Player</h1>
+  <p class="lede">Play every synth on your Mac. No setup.</p>
+  <div class="cbtns webonly">
+   <a class="btn dl" href="https://sculptasonic.com/downloads/Giosound-Synth-Player.zip" download><span class="blink"></span>Download free</a>
+   <a class="btn" href="#p2">Learn more ↓</a>
+  </div>
+ </div>
+ <img class="art" src="img/map.jpg" alt="Synth Player with a band playing">
+ <div class="sticker"><em>Get info.<br>Download this.<br>Learn more.</em>Blah, blah, blah.<small>Gio</small></div>
+</div></section>
+
+<!-- 2 three steps -->
+<section class="page" id="p2" style="--c:var(--gold)"><div class="in">
+ <div class="hd"><span class="num">1</span><h2>Sound in 3 steps</h2><p>The rest is extra.</p></div>
+ <div class="steps">
+  <div class="step" style="--c:var(--teal)"><div class="big">1</div><h3>Pick a sound</h3><p>Click any instrument on the left.</p><div class="vis shot"><img src="img/side.jpg" alt="" style="height:calc(250*var(--u));object-fit:cover;object-position:top"></div></div>
+  <div class="step" style="--c:var(--rose)"><div class="big">2</div><h3>Play your keys</h3><p>Your laptop keys are a piano.</p><div class="vis keyrow"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd><kbd>H</kbd></div></div>
+  <div class="step" style="--c:var(--gold)"><div class="big">3</div><h3>Give me a groove</h3><p>A whole band plays with you.</p><div class="vis"><span class="fakebtn">▦ Give me a groove</span></div></div>
+ </div>
+</div></section>
+
+<!-- 3 map -->
+<section class="page" style="--c:var(--teal)"><div class="in">
+ <div class="hd"><span class="num">2</span><h2>The map</h2><p>Five places. That's the whole app.</p></div>
+ <div class="row">
+  <div class="shot" style="flex:0 0 calc(1040*var(--u));align-self:flex-start">
+   <img src="img/map.jpg" alt="The Synth Player window">
+   <div class="zone" style="--c:var(--teal);left:0.5%;top:1%;width:17.5%;height:98%"><b>A</b></div>
+   <div class="zone" style="--c:var(--sky);left:19%;top:1%;width:80.5%;height:5%"><b style="left:auto;right:calc(14*var(--u));top:50%;translate:0 -50%">B</b></div>
+   <div class="zone" style="--c:var(--plum);left:19%;top:7.5%;width:80.5%;height:51.5%"><b>C</b></div>
+   <div class="zone" style="--c:var(--gold);left:19%;top:60%;width:80.5%;height:21%"><b>D</b></div>
+   <div class="zone" style="--c:var(--rose);left:19%;top:82.5%;width:80.5%;height:16.5%"><b>E</b></div>
+  </div>
+  <ul class="leg">
+   <li style="--c:var(--teal)"><i>A</i><div><strong>Instruments</strong><span>Every synth on your Mac.</span></div></li>
+   <li style="--c:var(--sky)"><i>B</i><div><strong>Top bar</strong><span>Sound out, volume, motion.</span></div></li>
+   <li style="--c:#b04bb5"><i>C</i><div><strong>Synth screen</strong><span>The synth's own knobs. Turn them.</span></div></li>
+   <li style="--c:var(--gold)"><i>D</i><div><strong>The band</strong><span>Grooves, LEA, your 8 loops.</span></div></li>
+   <li style="--c:var(--rose)"><i>E</i><div><strong>Keys</strong><span>Play here, or on any MIDI keyboard.</span></div></li>
+  </ul>
+ </div>
+</div></section>
+
+<!-- 4 pick -->
+<section class="page" style="--c:var(--teal)"><div class="in">
+ <div class="hd"><span class="num">3</span><h2>Pick a sound</h2><p>Area A</p></div>
+ <div class="row">
+  <div class="shot" style="flex:0 0 calc(350*var(--u));align-self:flex-start">
+   <img src="img/side.jpg" alt="The instrument list">
+   <span class="pin" style="left:12%;top:3%;--c:var(--teal)"><b>1</b></span>
+   <span class="pin" style="left:40%;top:10.5%;--d:calc(40*var(--u))"><b>2</b></span>
+   <span class="pin" style="left:62%;top:17.6%;--c:var(--rose);--d:calc(40*var(--u))"><b>3</b></span>
+   <span class="pin" style="left:42%;top:23.6%;--c:var(--sky);--d:calc(40*var(--u))"><b>4</b></span>
+   <span class="pin" style="left:11%;top:36%;--c:var(--gold)"><b>5</b></span>
+   <span class="pin" style="left:47%;top:60.7%;--c:var(--grn)"><b>6</b></span>
+   <span class="pin" style="left:90%;top:67.8%;--c:var(--org)"><b>7</b></span>
+  </div>
+  <div class="col" style="flex:1">
+   <ul class="leg c2">
+    <li style="--c:var(--teal)"><i>1</i><div><strong>Search</strong><span>Type a name.</span></div></li>
+    <li><i>2</i><div><strong>All · ★ · Recent</strong><span>Your favorites. Your last ones.</span></div></li>
+    <li style="--c:var(--rose)"><i>3</i><div><strong>Drums · Bass · Keys · Synths</strong><span>Show only one kind.</span></div></li>
+    <li style="--c:var(--sky)"><i>4</i><div><strong>Family · Maker · Good for</strong><span>Narrow it down.</span></div></li>
+    <li style="--c:var(--gold)"><i>5</i><div><strong>The Basics</strong><span>Drums, bass, synth. Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>.</span></div></li>
+    <li style="--c:var(--grn)"><i>6</i><div><strong>FREE</strong><span>Free synths. Every maker gets credit.</span></div></li>
+    <li style="--c:var(--org)"><i>7</i><div><strong>Star</strong><span>Your favorites go on top.</span></div></li>
+   </ul>
+   <div class="tip"><b>Tip:</b> right-click any instrument to tag it or hide it. <b>Free instruments to get</b> (bottom) shows free synths you don't have yet.</div>
+  </div>
+ </div>
+</div></section>
+
+<!-- 5 play -->
+<section class="page" style="--c:var(--rose)"><div class="in">
+ <div class="hd"><span class="num">4</span><h2>Play it</h2><p>Area E · laptop keys or MIDI keyboard</p></div>
+ <div class="shot" style="margin-top:calc(40*var(--u))">
+  <img src="img/keys.jpg" alt="The keyboard strip">
+  <span class="pin lo" style="left:39.8%;top:100%;--c:var(--rose)"><b>1</b></span>
+  <span class="pin" style="left:6.8%;top:20.3%"><b>2</b></span>
+  <span class="pin" style="left:16.7%;top:20.3%"><b>3</b></span>
+  <span class="pin" style="left:31.1%;top:20.3%;--c:var(--grn)"><b>4</b></span>
+  <span class="pin" style="left:42.8%;top:20.3%;--c:var(--org)"><b>5</b></span>
+  <span class="pin" style="left:53%;top:20.3%;--c:var(--sky)"><b>6</b></span>
+  <span class="pin" style="left:62.5%;top:20.3%;--c:var(--sky)"><b>7</b></span>
+  <span class="pin" style="left:72.7%;top:20.3%;--c:var(--gold)"><b>8</b></span>
+  <span class="pin" style="left:94.3%;top:1.4%;--c:var(--paper)"><b>9</b></span>
+ </div>
+ <ul class="leg c3" style="margin-top:calc(40*var(--u))">
+  <li style="--c:var(--rose)"><i>1</i><div><strong>Your keys</strong><span><kbd>A</kbd> to <kbd>'</kbd> play notes. Lights show what you play.</span></div></li>
+  <li><i>2</i><div><strong>Octave</strong><span><kbd>Z</kbd> down · <kbd>X</kbd> up</span></div></li>
+  <li><i>3</i><div><strong>Loud</strong><span><kbd>C</kbd> softer · <kbd>V</kbd> louder</span></div></li>
+  <li style="--c:var(--grn)"><i>4</i><div><strong>Play / Stop</strong><span><kbd>Space</kbd></span></div></li>
+  <li style="--c:var(--org)"><i>5</i><div><strong>Hold</strong><span><kbd>⇧</kbd> + <kbd>Space</kbd> sustains</span></div></li>
+  <li style="--c:var(--sky)"><i>6</i><div><strong>Patch</strong><span><kbd>←</kbd> <kbd>→</kbd> next sound</span></div></li>
+  <li style="--c:var(--sky)"><i>7</i><div><strong>Synth</strong><span><kbd>↑</kbd> <kbd>↓</kbd> next instrument</span></div></li>
+  <li style="--c:var(--gold)"><i>8</i><div><strong>New slate</strong><span><kbd>⌘</kbd> <kbd>N</kbd> start clean</span></div></li>
+  <li style="--c:var(--paper)"><i>9</i><div><strong>Stop all</strong><span><kbd>Esc</kbd> silence, now</span></div></li>
+ </ul>
+</div></section>
+
+<!-- 6 groove -->
+<section class="page" style="--c:var(--gold)"><div class="in">
+ <div class="hd"><span class="num">5</span><h2>Give me a groove</h2><p>One click, a whole band plays.</p></div>
+ <div class="row">
+  <div class="col" style="flex:0 0 calc(700*var(--u))">
+   <div class="shot" style="--d:calc(70*var(--u))">
+    <img src="img/start.jpg" alt="An empty start with Give me a groove">
+    <span class="pin" style="left:27.3%;top:61%;--c:var(--gold)"><b>1</b></span>
+   </div>
+   <div class="shot strip" style="--d:calc(52*var(--u))">
+    <img src="img/give.jpg" alt="Give me a groove button in the band bar">
+    <span class="pin lo" style="left:30.8%;top:50%;--d:calc(70*var(--u))"><b>1</b></span>
+    <span class="pin lo" style="left:68.4%;top:50%;--c:var(--teal)"><b>2</b></span>
+   </div>
+  </div>
+  <div class="col" style="flex:1">
+   <div class="shot strip" style="--d:calc(46*var(--u));margin-top:calc(40*var(--u))">
+    <img src="img/ideas.jpg" alt="New idea, Vary, Wander, A/B">
+    <span class="pin" style="left:55.7%;top:50%;--c:var(--sky)"><b>3</b></span>
+    <span class="pin" style="left:70.5%;top:50%;--c:var(--grn)"><b>4</b></span>
+    <span class="pin" style="left:84.4%;top:50%;--c:var(--rose)"><b>5</b></span>
+    <span class="pin" style="left:97.6%;top:50%;--c:var(--paper)"><b>6</b></span>
+   </div>
+   <ul class="leg c2">
+    <li><i>1</i><div><strong>Give me a groove</strong><span>Drums, bass, chords, a ditty. Key <kbd>B</kbd>.</span></div></li>
+    <li style="--c:var(--teal)"><i>2</i><div><strong>Another like it</strong><span>A close cousin. Key <kbd>N</kbd>.</span></div></li>
+    <li style="--c:var(--sky)"><i>3</i><div><strong>New idea</strong><span>Same track, played fresh.</span></div></li>
+    <li style="--c:var(--grn)"><i>4</i><div><strong>Vary</strong><span>More like it.</span></div></li>
+    <li style="--c:var(--rose)"><i>5</i><div><strong>Wander</strong><span>Less like it.</span></div></li>
+    <li style="--c:var(--paper)"><i>6</i><div><strong>A/B</strong><span>Old take, new take. Compare.</span></div></li>
+   </ul>
+   <div class="tip"><b>Click a track first</b>, then New idea, Vary or Wander. Play on top: the band makes room for you. The grooves come from Gio's life in music, not from math.</div>
+  </div>
+ </div>
+</div></section>
+
+<!-- 7 LEA -->
+<section class="page" style="--c:#b04bb5"><div class="in">
+ <div class="hd"><span class="num">6</span><h2>Ask LEA</h2><p>Say it. LEA builds the band.</p></div>
+ <div class="shot strip" style="--d:calc(52*var(--u))">
+  <img src="img/lea.jpg" alt="Ask LEA box with mic and Studio switch">
+  <span class="pin lo" style="left:21.7%;top:50%;--c:#d07ad4;--d:calc(64*var(--u))"><b>1</b></span>
+  <span class="pin lo" style="left:44.5%;top:50%;--c:var(--rose)"><b>2</b></span>
+  <span class="pin lo" style="left:50.6%;top:50%;--c:var(--sky)"><b>3</b></span>
+ </div>
+ <div class="ask" style="margin-top:calc(60*var(--u))">
+  <div class="bub" style="flex:0 0 calc(520*var(--u))">“House drums, a Caribbean shuffle, a tuba bass.”</div>
+  <div style="font:800 calc(60*var(--u)) Unbounded;color:var(--gold)">→</div>
+  <div class="flow" style="flex:1">
+   <div class="pad" style="--c:var(--org)"><small>Pad 1</small><strong>Beat</strong></div>
+   <div class="pad" style="--c:var(--grn)"><small>Pad 2</small><strong>Bass</strong></div>
+   <div class="pad" style="--c:var(--sky)"><small>Pad 3</small><strong>Keys</strong></div>
+   <div class="pad" style="--c:var(--rose)"><small>Pad 4</small><strong>Ditty</strong></div>
+  </div>
+ </div>
+ <ul class="leg c3 big" style="margin-top:auto">
+  <li style="--c:#d07ad4"><i>1</i><div><strong>Type it</strong><span>Style, place, instruments. Your words.</span></div></li>
+  <li style="--c:var(--rose)"><i>2</i><div><strong>Or say it</strong><span>Click the mic and talk.</span></div></li>
+  <li style="--c:var(--sky)"><i>3</i><div><strong>Live · Studio</strong><span>Live plays each idea as you pause. Studio: say it all, then send.</span></div></li>
+ </ul>
+ <div class="foot"><span>LEA = Life Experience Algorithm. Say “Leah”.</span><span>Don't like it? Ask again, or Vary.</span></div>
+</div></section>
+
+<!-- 8 keep -->
+<section class="page" style="--c:var(--org)"><div class="in">
+ <div class="hd"><span class="num">7</span><h2>Keep it</h2><p>Like what you hear? Keep. It loops.</p></div>
+ <div class="shot strip" style="width:calc(1150*var(--u));margin-top:calc(50*var(--u))">
+  <img src="img/transport.jpg" alt="Play, tempo, tap, click, bars, Keep">
+  <span class="pin" style="left:6.8%;top:50%;--c:var(--grn)"><b>1</b></span>
+  <span class="pin" style="left:19.7%;top:50%;--c:var(--sky)"><b>2</b></span>
+  <span class="pin" style="left:30.5%;top:50%;--c:var(--sky)"><b>3</b></span>
+  <span class="pin" style="left:48.6%;top:50%;--c:var(--paper)"><b>4</b></span>
+  <span class="pin" style="left:67.7%;top:50%;--c:var(--teal)"><b>5</b></span>
+  <span class="pin" style="left:86.7%;top:50%;--c:var(--gold);--d:calc(76*var(--u))"><b>6</b></span>
+ </div>
+ <div class="shot" style="margin-top:calc(90*var(--u))">
+  <img src="img/pads.jpg" alt="The 8 pads">
+  <span class="pin" style="left:22.3%;top:3%;--c:var(--org)"><b>7</b></span>
+  <span class="pin lo" style="left:25.1%;top:89.6%;--c:var(--rose)"><b>8</b></span>
+  <span class="pin" style="left:92.3%;top:3%;--c:var(--gold)"><b>9</b></span>
+  <span class="pin" style="left:11.5%;top:23%;--c:var(--teal)"><b>10</b></span>
+ </div>
+ <ul class="leg c3" style="grid-template-columns:repeat(5,1fr);margin-top:auto">
+  <li style="--c:var(--grn)"><i>1</i><div><strong>Play</strong><span><kbd>Space</kbd></span></div></li>
+  <li style="--c:var(--sky)"><i>2</i><div><strong>Tempo</strong><span>− 92 +</span></div></li>
+  <li style="--c:var(--sky)"><i>3</i><div><strong>Tap</strong><span>Tap the beat</span></div></li>
+  <li style="--c:var(--paper)"><i>4</i><div><strong>Click</strong><span>The LA session click</span></div></li>
+  <li style="--c:var(--teal)"><i>5</i><div><strong>Bars</strong><span>Loop length, 1 to 32</span></div></li>
+  <li style="--c:var(--gold)"><i>6</i><div><strong>Keep</strong><span><kbd>Return</kbd> keeps the last bars</span></div></li>
+  <li style="--c:var(--org)"><i>7</i><div><strong>A pad</strong><span>Each keep fills one. 8 in all.</span></div></li>
+  <li style="--c:var(--rose)"><i>8</i><div><strong>S · M · fader</strong><span>Solo, mute, level</span></div></li>
+  <li style="--c:var(--gold)"><i>9</i><div><strong>Next</strong><span>The empty pad waiting</span></div></li>
+  <li style="--c:var(--teal)"><i>10</i><div><strong>Comp · EQ</strong><span>Drag onto a pad. Polish.</span></div></li>
+ </ul>
+</div></section>
+
+<!-- 9 key -->
+<section class="page" style="--c:var(--grn)"><div class="in">
+ <div class="hd"><span class="num">8</span><h2>No wrong notes</h2><p>Pick how much help you want.</p></div>
+ <div class="shot strip" style="--d:calc(56*var(--u))">
+  <img src="img/modes.jpg" alt="Piano, key, scale and note modes">
+  <span class="pin lo" style="left:20.9%;top:50%;--c:var(--gold)"><b>1</b></span>
+  <span class="pin lo" style="left:45.2%;top:50%;--c:var(--paper)"><b>2</b></span>
+  <span class="pin lo" style="left:54%;top:50%;--c:var(--sky)"><b>3</b></span>
+  <span class="pin lo" style="left:66.1%;top:50%;--c:var(--teal)"><b>4</b></span>
+  <span class="pin lo" style="left:80.2%;top:50%;--c:var(--grn)"><b>5</b></span>
+  <span class="pin lo" style="left:92.7%;top:50%;--c:var(--rose)"><b>6</b></span>
+ </div>
+ <ul class="leg c3 big" style="margin-top:calc(70*var(--u))">
+  <li style="--c:var(--gold)"><i>1</i><div><strong>Key · Scale</strong><span>Like A Dorian. The band follows.</span></div></li>
+  <li style="--c:var(--paper)"><i>2</i><div><strong>Free</strong><span>Every note, no help.</span></div></li>
+  <li style="--c:var(--sky)"><i>3</i><div><strong>Guide</strong><span>Dots show the good notes.</span></div></li>
+  <li style="--c:var(--teal)"><i>4</i><div><strong>Stay in key</strong><span>Off notes land in the key.</span></div></li>
+  <li style="--c:var(--grn)"><i>5</i><div><strong>Every key</strong><span>Black or white, each key is the next note of the scale. Nothing can sound wrong.</span></div></li>
+  <li style="--c:var(--rose)"><i>6</i><div><strong>Chords</strong><span>One key, a whole chord.</span></div></li>
+ </ul>
+ <div class="tip" style="margin-top:auto"><b>Piano ▾</b> folds the keyboard away when you want more room.</div>
+</div></section>
+
+<!-- 10 drawers -->
+<section class="page" style="--c:var(--sky)"><div class="in">
+ <div class="hd"><span class="num">9</span><h2>The drawers</h2><p>Click one to open it. Click outside to fold it.</p></div>
+ <div class="shot strip" style="--d:calc(52*var(--u))">
+  <img src="img/drawers.jpg" alt="Grooves, Bands, Arp, Mic, Space, More">
+  <span class="pin lo" style="left:8.5%;top:50%;--c:var(--org)"><b>1</b></span>
+  <span class="pin lo" style="left:24.8%;top:50%;--c:var(--sky)"><b>2</b></span>
+  <span class="pin lo" style="left:41.1%;top:50%;--c:#d07ad4"><b>3</b></span>
+  <span class="pin lo" style="left:57.4%;top:50%;--c:var(--rose)"><b>4</b></span>
+  <span class="pin lo" style="left:74.1%;top:50%;--c:var(--teal)"><b>5</b></span>
+  <span class="pin lo" style="left:90.4%;top:50%;--c:var(--paper)"><b>6</b></span>
+ </div>
+ <ul class="leg c3 big" style="margin-top:calc(70*var(--u))">
+  <li style="--c:var(--org)"><i>1</i><div><strong>Grooves</strong><span>Styles from Gio's families: New Orleans, Caribbean, funk, house…</span></div></li>
+  <li style="--c:var(--sky)"><i>2</i><div><strong>Bands</strong><span>Ready-made bands, like Basement '88.</span></div></li>
+  <li style="--c:#d07ad4"><i>3</i><div><strong>Arp</strong><span>Hold a few notes. It plays them in time.</span></div></li>
+  <li style="--c:var(--rose)"><i>4</i><div><strong>Mic</strong><span>Sing or scat a line. <kbd>Return</kbd> keeps it.</span></div></li>
+  <li style="--c:var(--teal)"><i>5</i><div><strong>Space</strong><span>Rooms, reverbs, echoes.</span></div></li>
+  <li style="--c:var(--paper)"><i>6</i><div><strong>More</strong><span>Engineer, swing, song mode and the rest.</span></div></li>
+ </ul>
+ <div class="tip" style="margin-top:auto"><b>Top bar:</b> <b>Motion</b> moves the synth's knobs on the beat. <b>Rec moves</b> repeats your own knob moves every pass. <b>Save sound</b> keeps your sound in <b>My sounds</b>.</div>
+</div></section>
+
+<!-- 11 send -->
+<section class="page" style="--c:var(--teal)"><div class="in">
+ <div class="hd"><span class="num">10</span><h2>Send it out</h2><p>Finish it in your DAW.</p></div>
+ <div class="row">
+  <div class="shot" style="flex:0 0 calc(520*var(--u));align-self:flex-start;margin-top:calc(60*var(--u))">
+   <img src="img/send.jpg" alt="Save / Send and Print to tracks">
+   <span class="pin" style="left:35%;top:6%;--c:var(--teal)"><b>1</b></span>
+   <span class="pin lo" style="left:57%;top:94%;--c:var(--gold)"><b>2</b></span>
+  </div>
+  <div class="col" style="flex:1">
+   <ul class="leg big">
+    <li style="--c:var(--teal)"><i>1</i><div><strong>Save / Send</strong><span>Drag any tile into your session.</span></div></li>
+    <li style="--c:var(--gold)"><i>2</i><div><strong>Print to tracks</strong><span>The band becomes tracks at the next loop.</span></div></li>
+   </ul>
+   <div class="dest"><span style="--c:var(--sky)">Logic</span><span style="--c:var(--gold)">Ableton Live</span><span style="--c:var(--rose)">Suno</span></div>
+   <ul class="leg c2 big">
+    <li style="--c:var(--paper)"><i>♪</i><div><strong>Audio</strong><span>The whole mix, or one file per track.</span></div></li>
+    <li style="--c:var(--paper)"><i>▦</i><div><strong>MIDI</strong><span>The groove's parts, to edit.</span></div></li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<!-- 12 cheat sheet -->
+<section class="page" style="--c:var(--rose)"><div class="in">
+ <div class="hd"><span class="num">11</span><h2>Cheat sheet</h2><p>Hands stay on the keys.</p></div>
+ <div class="sheet">
+  <div><kbd>Space</kbd><strong>Play / stop</strong></div>
+  <div><kbd>Return</kbd><strong>Keep</strong></div>
+  <div><kbd>Esc</kbd><strong>Stop all</strong></div>
+  <div><kbd>B</kbd><strong>Give me a groove</strong></div>
+  <div><kbd>N</kbd><strong>Another like it</strong></div>
+  <div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><strong>The Basics</strong></div>
+  <div><kbd>Z</kbd><kbd>X</kbd><strong>Octave</strong></div>
+  <div><kbd>C</kbd><kbd>V</kbd><strong>Loud</strong></div>
+  <div><kbd>⇧</kbd><kbd>Space</kbd><strong>Hold</strong></div>
+  <div><kbd>←</kbd><kbd>→</kbd><strong>Next sound</strong></div>
+  <div><kbd>↑</kbd><kbd>↓</kbd><strong>Next instrument</strong></div>
+  <div><kbd>⌘</kbd><kbd>N</kbd><strong>New slate</strong></div>
+ </div>
+</div></section>
+
+<!-- 13 get it -->
+<section class="page" style="--c:var(--gold)"><div class="in">
+ <div class="hd"><span class="num">12</span><h2>Get it</h2><p>Free, as a gift. Beta.</p></div>
+ <div class="steps" style="flex:0 0 auto">
+  <a class="step" style="--c:var(--teal);text-decoration:none;border-color:var(--teal);box-shadow:0 0 calc(30*var(--u)) rgba(31,181,168,.45)" href="https://sculptasonic.com/tools/"><div class="big">1</div><h3>Download ↓</h3><p>sculptasonic.com/tools</p></a>
+  <div class="step" style="--c:var(--rose)"><div class="big">2</div><h3>Drag</h3><p>Into Applications.</p></div>
+  <div class="step" style="--c:var(--gold)"><div class="big">3</div><h3>Double-click</h3><p>It updates itself after that.</p></div>
+ </div>
+ <ul class="leg c2 big">
+  <li style="--c:var(--org)"><i>!</i><div><strong>Mac says no?</strong><span>System Settings › Privacy &amp; Security › Open Anyway.</span></div></li>
+  <li style="--c:var(--sky)"><i>?</i><div><strong>Something off?</strong><span>Help › Send Feedback. We read every one.</span></div></li>
+ </ul>
+ <div class="getrow"><a class="btn dl big" href="https://sculptasonic.com/tools/"><span class="blink"></span>Download free · sculptasonic.com/tools</a><img class="qr" src="img/qr.png" alt="QR code for sculptasonic.com/tools"><span class="qrtxt">Point your phone here.</span></div>
+ <div class="foot"><span>Thanks: SWTDR34MZ (T000R!, KONSEQUENT 73, SUEDPOL 1A) · Airwindows, Chris Johnson (Comp, EQ) · every free synth maker.</span></div>
+ <div class="foot" style="margin-top:0"><strong style="font-family:Unbounded;color:var(--paper)">GIOSOUND · A mission of honesty.</strong><span>Blah, blah, blah. 😉</span></div>
+</div></section>
+
+</main>
+
+<script>
+{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('print').matches;
+const cv=document.getElementById('silk'),cx=cv.getContext('2d');let W,H;
+const bands=[{c:'31,181,168',y:.30,a:.12,f:1.3,s:.00021},{c:'232,69,107',y:.52,a:.15,f:1.0,s:.00017},{c:'255,200,61',y:.70,a:.10,f:1.7,s:.00025},{c:'176,75,181',y:.42,a:.18,f:.8,s:.00013}];
+function size(){const d=Math.min(devicePixelRatio||1,1.5);W=cv.width=Math.round(innerWidth*d);H=cv.height=Math.round(innerHeight*d)}
+size();addEventListener('resize',size);
+function draw(t){cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';cx.lineWidth=1;const step=Math.max(8,W/140);
+ for(const b of bands){for(let i=0;i<24;i++){const k=i/23-.5;cx.strokeStyle=`rgba(${b.c},${(.10+.22*(1-Math.abs(k)*2)).toFixed(3)})`;cx.beginPath();
+  for(let x=-step;x<=W+step;x+=step){const u=x/W,ph=t*b.s;const spread=(.6+.4*Math.sin(u*3+ph*2))*H*.07;
+   const y=H*b.y+Math.sin(u*Math.PI*b.f*2+ph*3)*H*b.a+Math.sin(u*7.3-ph*5+i*.05)*H*.025+k*spread*(1+Math.sin(u*4+ph*4+i*.1)*.5);
+   x<0?cx.moveTo(x,y):cx.lineTo(x,y)}cx.stroke()}}
+ cx.globalCompositeOperation='source-over'}
+if(still){draw(4000)}else{let last=0,run=true;document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(loop)});function loop(t){if(!run)return;if(t-last>33){draw(t);last=t}requestAnimationFrame(loop)}requestAnimationFrame(loop)}
+}
+</script>
+</body>
+</html>

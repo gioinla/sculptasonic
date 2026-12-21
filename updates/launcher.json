@@ -1,7 +1,7 @@
 {
- "version": "3.10.4",
- "build": 46,
- "url": "https://sculptasonic.com/updates/Giosound-launcher-3.10.4.zip",
- "signature": "8n3w6cB8UKYq9kZd//+aavPvG6M88c+ABSQlAlKyjEA4qwsVMj+n+PmrKjAO7sT/cTssmTWv/DaRtO+QE2V4Bg==",
- "notes": "Ask LEA builds a whole groove: drums, bass, keys and a ditty. 'Add a\u2026' joins on the next free pad. New parts set their own level. Comp and EQ work on LEA pads, and the compressor hits harder. LEA knows breakbeat, Florida breaks, acid and jungle."
+ "version": "3.10.5",
+ "build": 48,
+ "url": "https://sculptasonic.com/updates/Giosound-launcher-3.10.5.zip",
+ "signature": "Af9l5aueeSDhmShs8fz9tfjX00ZnPBbnkmn/JyG8ajrKgKvq7hiNvymfZedmvLuU3ijuRv3zUAfmyhiLpeZcDQ==",
+ "notes": "The trackpad pinch never goes dead now, and the launcher always comes to the front. Play Keys remembers its permission through updates."
 }

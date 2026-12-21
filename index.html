@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sculptasonic</title>
-<meta name="claude:search" content="Sculptasonic home page: a bright, flat, illustrated hub with a quarter-circle sound-ripple logo. It routes visitors to GioSound, the Synth Player, The Groove Road game, Must-Hear TV and NAMM 2027 info. Looks like a colorful music-company landing page.">
-<meta name="description" content="Sculptasonic: the home of GioSound, the Synth Player, The Groove Road, Must-Hear TV and our NAMM 2027 news.">
+<meta name="claude:search" content="Sculptasonic home page: a bright, flat, illustrated hub with a quarter-circle sound-ripple logo. It routes visitors to GioSound, the free tools, the Synth Player, The Groove Road game and Must-Hear TV. Looks like a colorful music-company landing page.">
+<meta name="description" content="Sculptasonic: the home of GioSound, the Synth Player, The Groove Road, Must-Hear TV and Gio's free tools.">
 <meta property="og:title" content="Sculptasonic">
-<meta property="og:description" content="Sound, sculpted. GioSound, Synth Player, The Groove Road, Must-Hear TV. See us at NAMM 2027.">
+<meta property="og:description" content="Sound, sculpted. GioSound, Synth Player, The Groove Road, Must-Hear TV. All a work in progress.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231fb5a8'/%3E%3Cg fill='none' stroke-width='7'%3E%3Cpath d='M6 40a18 18 0 0 1 18 18' stroke='%23ffc83d'/%3E%3Cpath d='M6 26a32 32 0 0 1 32 32' stroke='%23e8456b'/%3E%3Cpath d='M6 12a46 46 0 0 1 46 46' stroke='%237a2a7f'/%3E%3C/g%3E%3Ccircle cx='6' cy='58' r='6' fill='%231a1230'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,13 +80,13 @@ footer small{opacity:.8;font-size:14px}
  <div class="wrap">
   <nav aria-label="Main">
    <b><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-width="7"><path d="M6 40a18 18 0 0 1 18 18" stroke="#ffc83d"/><path d="M6 26a32 32 0 0 1 32 32" stroke="#e8456b"/><path d="M6 12a46 46 0 0 1 46 46" stroke="#7a2a7f"/></g><circle cx="6" cy="58" r="6" fill="#1a1230"/></svg>Sculptasonic</b>
-   <div><a href="#doors">Our worlds</a><a href="#namm">NAMM 2027</a><a href="#story">Story</a></div>
+   <div><a href="#doors">Our worlds</a><a href="/tools/">Free tools</a><a href="#progress">In progress</a><a href="#story">Story</a></div>
   </nav>
   <div class="hero">
    <div>
     <h1>Sound,<br>sculpted.</h1>
     <p>Sculptasonic is the home of Gio's music worlds: instruments, grooves, TV music and teaching. Pick a door.</p>
-    <a class="btn" href="#doors">Pick a door</a><a class="btn alt" href="#namm">See us at NAMM</a>
+    <a class="btn" href="#doors">Pick a door</a><a class="btn alt" href="/tools/">Try the free tools</a>
    </div>
    <div class="art" aria-label="Sculptasonic logo: sound ripples spreading from one corner" role="img">
     <svg viewBox="0 0 100 100">
@@ -113,12 +113,11 @@ footer small{opacity:.8;font-size:14px}
  </div>
 </section>
 
-<section class="namm" id="namm">
+<section class="namm" id="progress">
  <div class="wrap grid">
   <div>
-   <h2>Meet us at NAMM 2027</h2>
-   <div class="date"><div><strong>Jan 26–30</strong>2027</div><div><strong>Anaheim</strong>California</div></div>
-   <p>Come play. Try the Synth Player on any synth, walk The Groove Road, and hear how TV music gets made.</p>
+   <h2>Work in progress</h2>
+   <p>Everything here is still being built. Some of it you can try now as a free beta on the <a href="/tools/" style="color:#ffc83d">tools page</a>. Here is where it is heading.</p>
   </div>
   <ol class="steps">
    <li><i>1</i><span><b>Play a synth instantly.</b> No DAW, no setup. Pick a sound and go.</span></li>
@@ -144,7 +143,7 @@ footer small{opacity:.8;font-size:14px}
 <footer>
  <div class="wrap">
   <b style="font-family:Unbounded,sans-serif">Sculptasonic</b>
-  <small>© 2027 Sculptasonic · GioSound · LEA by GIOSOUND</small>
+  <small>© 2026 Sculptasonic · GioSound · LEA by GIOSOUND</small>
  </div>
 </footer>
 
@@ -161,10 +160,10 @@ const art={
 // url: null means "coming soon"
 const doors=[
  {t:'GioSound',d:'The front door to Gio’s music life: records, film and TV work, and what’s next.',url:'https://giosound.com',live:'Visit giosound.com',a:'sun'},
- {t:'Synth Player',d:'Play any synth instantly, with a small groove and no DAW. Free.',url:null,soon:'Debuts at NAMM 2027',a:'keys'},
- {t:'The Groove Road',d:'A beat game through the history of the groove, from Africa to New Orleans and beyond.',url:null,soon:'Preview at NAMM 2027',a:'road'},
- {t:'Must-Hear TV',d:'Who played on what. The sessions, players and stories behind TV music.',url:null,soon:'Coming soon',a:'tv'},
- {t:'NAMM 2027',d:'Where to find us in Anaheim, January 26–30, 2027.',url:'#namm',live:'Details below',a:'badge'}
+ {t:'Synth Player',d:'Play any synth instantly, with a small groove and no DAW. Free.',url:'/tools/',live:'Free beta',a:'keys'},
+ {t:'The Groove Road',d:'A beat game through the history of the groove, from Africa to New Orleans and beyond.',url:null,soon:'In progress',a:'road'},
+ {t:'Must-Hear TV',d:'Who played on what. The sessions, players and stories behind TV music.',url:null,soon:'In progress',a:'tv'},
+ {t:'Free tools',d:'Audio Bubble, Synth Player and more. Free betas for your Mac, with short videos.',url:'/tools/',live:'Try them',a:'badge'}
 ];
 document.getElementById('doorList').innerHTML=doors.map(o=>{
  const tag=o.url?`<span class="tag live">${o.live}</span>`:`<span class="tag">${o.soon}</span>`;

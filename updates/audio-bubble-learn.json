@@ -1,8 +1,8 @@
 {
-  "build" : 11,
-  "notes" : "Sea-Saint correction, Music Stores, M'Bila and Elumba, playable gear drawers, share your story on every slide.",
-  "sha256" : "1555dcaf742882a0c8c9ca96e1cf5158844ec8756bc2f18919555fb257bc8b3f",
-  "signature" : "AowhOkyWmaSTd3rxDfKTj2QrI+RHYg1mFXu1K0G3u4CBGkfQUR08TMcjjxENwGtpES9jSKLVKQ+0Jxi4hyCoCg==",
+  "build" : 12,
+  "notes" : "The bubble can no longer get stuck off the edge of the screen: drag it anywhere and it stays fully visible. Plus Music Stores, M'Bila and Elumba, playable gear drawers.",
+  "sha256" : "211b00c5efdcefb31bd0866540e454e6fe71a35a41a248940fdec55c5787807f",
+  "signature" : "OYESsW\/a+S3R3t2XXOwkasIFlwRP30SNYTtVLQRwQh\/+Ev5EKL2w1Xe1doYO5M\/PRUL+5\/a9PhRuXOQR2xRLCQ==",
   "url" : "https:\/\/sculptasonic.com\/updates\/Audio-Bubble-Learn-1.4.1.zip",
   "version" : "1.4.1"
 }

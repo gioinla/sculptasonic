@@ -1,7 +1,7 @@
 {
- "version": "3.10.3",
- "build": 45,
- "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.10.3.zip",
- "signature": "tIWHRW3UpHxbgnR+o7LobcziDP2kGUuAV54A5byyGye0H+TTGKMcWl0lbUXWCcosllJBwPDSYo9mg0d434XnAA==",
- "notes": "Free instruments list checked: Spitfire LABS removed (it ended Oct 31, 2026), Sitala marked free at 1.0 only, The Usual Suspects emulators link to their current downloads."
+ "version": "3.10.4",
+ "build": 46,
+ "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.10.4.zip",
+ "signature": "ggoMFRBk4R8D+r1Nh1IuG7CVUT6SQEiGS2w8Il0QwbKTnORZq3nV2Pw0E9fGotpIqIXhPhk1/xYV5FEQqYjOAA==",
+ "notes": "Ask LEA builds a whole groove: drums, bass, keys and a ditty. 'Add a\u2026' joins on the next free pad. New parts set their own level. Comp and EQ work on LEA pads, and the compressor hits harder. LEA knows breakbeat, Florida breaks, acid and jungle."
 }

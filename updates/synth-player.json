@@ -1,7 +1,7 @@
 {
- "version": "3.10.6",
- "build": 49,
- "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.10.6.zip",
- "signature": "gmOw1wtOcI9M7xq95f8jYtRbZ8kRR5RvYDJwIp+WwkCTSbRUIJNRWfC9BTLuhVBX1FBQPqJWXmToMNeh2F38Bg==",
- "notes": "\u2318Q no longer quits the launcher by accident: it just puts its windows away. The pinch keeps working."
+ "version": "3.11.1",
+ "build": 51,
+ "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.11.1.zip",
+ "signature": "oLIq3fTlB0HGCDygMZEmYhep43mW4kk2YEv/UdvBn0S+X2kgeGzY32bi9C4Ex746u7qC9aPHDdHfXhWjTXuuAQ==",
+ "notes": "Tighter: the one is on the money for every part, the feel moves are half as big, and each part's lateness is measured and corrected while it plays. Quitting always stops all the sound."
 }

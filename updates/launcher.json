@@ -1,7 +1,7 @@
 {
- "version": "3.10.6",
- "build": 49,
- "url": "https://sculptasonic.com/updates/Giosound-launcher-3.10.6.zip",
- "signature": "A8OdK2AdPAI3LStUExwfKzUjHtxKg6qFtTHgcyxSGIYLhkpuyXh2emOG8Oq3Vbrfp+XVkKq9zCtJWF8xP2vuDw==",
- "notes": "\u2318Q no longer quits the launcher by accident: it just puts its windows away. The pinch keeps working."
+ "version": "3.11.1",
+ "build": 51,
+ "url": "https://sculptasonic.com/updates/Giosound-launcher-3.11.1.zip",
+ "signature": "V8bGoY0FnKROMrT1H1ybRJ3tNqKJc1INR7X1eEc+OC2vSaqvefqfdklDPC9MF0NSxzAw04fz0b8WhI+/DMC2BQ==",
+ "notes": "Tighter: the one is on the money for every part, the feel moves are half as big, and each part's lateness is measured and corrected while it plays. Quitting always stops all the sound."
 }

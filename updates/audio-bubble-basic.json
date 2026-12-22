@@ -1,8 +1,8 @@
 {
-  "build" : 12,
-  "notes" : "The bubble can no longer get stuck off the edge of the screen: drag it anywhere and it stays fully visible. Plus Music Stores, M'Bila and Elumba, playable gear drawers.",
-  "sha256" : "2de7fd7bd4ebbfd5db12f6957e77c2945781f883de80b39b4e73522812af36a6",
-  "signature" : "SIxbCoS2zQk5GPypQhwETuvnq7VUz2ghR5nu0zfJLb87cQFUrdqMPPsuABywkMuNwVyQqgrwyDwqU5YOEnrlBQ==",
-  "url" : "https:\/\/sculptasonic.com\/updates\/Audio-Bubble-Basic-1.4.1.zip",
-  "version" : "1.4.1"
+  "build" : 13,
+  "notes" : "Drag the green line to set output volume. Watch the yellow mic meter. Click the pill to open or fold device controls.",
+  "sha256" : "08e204086587630244b88379cedb96697391b151fb2d3c3b74862f137f972b17",
+  "signature" : "DvJL19HaOIWU9yg\/7OYdgPOK9phq\/4sjm4w07I3rXwHQyTvrMpYY8zhOTgXwL1Tw5MWVHo44rb8EcNa8iy+HBg==",
+  "url" : "https:\/\/sculptasonic.com\/updates\/Audio-Bubble-Basic-1.4.2.zip",
+  "version" : "1.4.2"
 }

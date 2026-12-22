@@ -1,7 +1,7 @@
 {
- "version": "3.10.5",
- "build": 48,
- "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.10.5.zip",
- "signature": "86DWTebXUkEXGrWfHSMTi44asXoepFZn7VeIKNUpKUJGsMCZA0hflBoPQ+Spfz7gUOI9jk76DEiqf4PyILf9BA==",
- "notes": "The trackpad pinch never goes dead now, and the launcher always comes to the front. Play Keys remembers its permission through updates."
+ "version": "3.10.6",
+ "build": 49,
+ "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.10.6.zip",
+ "signature": "gmOw1wtOcI9M7xq95f8jYtRbZ8kRR5RvYDJwIp+WwkCTSbRUIJNRWfC9BTLuhVBX1FBQPqJWXmToMNeh2F38Bg==",
+ "notes": "\u2318Q no longer quits the launcher by accident: it just puts its windows away. The pinch keeps working."
 }

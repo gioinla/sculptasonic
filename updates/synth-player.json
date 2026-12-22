@@ -1,7 +1,7 @@
 {
- "version": "3.11.1",
- "build": 51,
- "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.11.1.zip",
- "signature": "oLIq3fTlB0HGCDygMZEmYhep43mW4kk2YEv/UdvBn0S+X2kgeGzY32bi9C4Ex746u7qC9aPHDdHfXhWjTXuuAQ==",
- "notes": "Tighter: the one is on the money for every part, the feel moves are half as big, and each part's lateness is measured and corrected while it plays. Quitting always stops all the sound."
+ "version": "3.11.2",
+ "build": 52,
+ "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.11.2.zip",
+ "signature": "8JlK8byuBY4orsCT4b7djk9l+D0o1BI57rKdtiM2DsbxHIw2QVAHvN0FreAv8556fLNS4XWQ4/aYOAlhClh+Bw==",
+ "notes": "Keep (grab) keeps a loop exactly as it sounded: no stumble, no dragging behind. The groove on a single synth is tighter too: the 1 is exact and the swing is half as big."
 }

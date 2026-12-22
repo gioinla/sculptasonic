@@ -1,7 +1,7 @@
 {
- "version": "3.11.2",
- "build": 52,
- "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.11.2.zip",
- "signature": "8JlK8byuBY4orsCT4b7djk9l+D0o1BI57rKdtiM2DsbxHIw2QVAHvN0FreAv8556fLNS4XWQ4/aYOAlhClh+Bw==",
- "notes": "Keep (grab) keeps a loop exactly as it sounded: no stumble, no dragging behind. The groove on a single synth is tighter too: the 1 is exact and the swing is half as big."
+ "version": "3.11.3",
+ "build": 53,
+ "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.11.3.zip",
+ "signature": "GRxONpvGqhCx9ospfCIDheGKUNr5Gi6+N7sd6bhtkvXBbAPOl7EQaCVyQXjauwF1gLAZSOV9QzLLf5fh8pfiDA==",
+ "notes": "Gio's pocket: the 1 lands hard and dead on, the 2 a little swung, the 4 a touch ahead, shared by every part. New Orleans keeps its loose pocket, Modal Jazz gets jazz time. Every synth's lateness is measured and corrected. No more 'reopen windows' box after a crash."
 }

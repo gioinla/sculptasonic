@@ -138,10 +138,17 @@ body.theaterMode{overflow:hidden}#world{display:block;width:100%;height:100%;tou
 #padTip{margin:8px 0 0;color:#bbcad3;font-size:13px;line-height:1.35}
 @media(max-width:800px){.workspace .right{height:625px}#playGrid button{height:77px}}
 #instrumentStrip button[aria-pressed=true],#padMonster[aria-pressed=true]{background:var(--voice);border-color:var(--voice);color:#111923}#sweep{accent-color:var(--voice)}#playGrid button[aria-pressed=true]{background:var(--voice);border-color:var(--voice)}
+#quickMoves{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:9px;flex:none}
+#quickMoves button{font-size:16px;font-weight:750;padding:10px 0;background:#203839;border:1px solid #518b81;color:#98f5df}
+#quickMoves button[aria-pressed=true],#quickMoves button:hover{background:#8af5d9;color:#10212b}
+#transformPad{width:100%;background:var(--voice);color:#151c25;display:grid;text-align:center;gap:2px;padding:7px;border:none;box-shadow:inset 0 -4px #0003;margin:0 0 8px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#transformPad b{font-size:18px;font-weight:800}#transformPad span{font-size:12px;font-weight:530}
+#playGrid button{height:clamp(60px,21cqw,77px);padding:6px}
+#playGrid b{font-size:clamp(12px,4.65cqw,15px)}
 </style></head><body>
 <header><div class="brand"><div class="mark"><i></i></div><div><b>GIO<span>SOUND</span> / DHW</b><small>Digital Human Workstation</small></div></div><div class="headlabel"><span class="tag">MOTION LABORATORY</span><br><span class="tag">VELTHA SOUND ENGINE</span></div><div class="headgap"></div><div class="headerbuttons"><span id="engineTag">EVOLVING</span><button id="immersive">Immersive</button><button id="helpBtn">Guide</button><button id="saveBtn">Export</button></div></header>
 <main class="workstation"><div class="workspace">
-<aside class="panel left"><div class="panel-title"><h2>Motion bank</h2><span id="bankCount">72 CAPTURES</span></div><div class="panel-body"><div class="seg" id="filters"><button class="active" data-filter="all">All</button><button data-filter="fun">Comedy</button><button data-filter="music">Musicians</button><button data-filter="locomotion">Run / walk</button><button data-filter="impact">Jump / fall</button><button data-filter="dance">Dance</button><button data-filter="sports">Sports</button><button data-filter="work">Everyday</button><button data-filter="expression">Expression</button><button data-filter="corpus">My clips</button><button data-filter="world">World</button><button data-filter="capture">3D capture</button><button data-filter="human">Studies</button></div><input type="search" id="search" placeholder="Find a motion…" aria-label="Search motion bank"><div id="bank" class="liblist"><p>Loading recorded movement library…</p></div></div><div class="source-info" id="sourceInfo"></div><div class="import-actions"><button id="captureBtn">＋ Import video</button><button id="importBtn">＋ Motion JSON</button></div><input type="file" accept="video/*" id="videoFile" class="filehidden"><input type="file" accept=".json,application/json" id="jsonFile" class="filehidden"></aside>
+<aside class="panel left"><div class="panel-title"><h2>Motion bank</h2><span id="bankCount">72 CAPTURES</span></div><div class="panel-body"><div id="quickMoves" aria-label="Play a move"><button data-move="walk">Walk</button><button data-move="run">Run</button><button data-move="cmu_143_06">Jump</button></div><div class="seg" id="filters"><button class="active" data-filter="all">All</button><button data-filter="fun">Comedy</button><button data-filter="music">Musicians</button><button data-filter="locomotion">Run / walk</button><button data-filter="impact">Jump / fall</button><button data-filter="dance">Dance</button><button data-filter="sports">Sports</button><button data-filter="work">Everyday</button><button data-filter="expression">Expression</button><button data-filter="corpus">My clips</button><button data-filter="world">World</button><button data-filter="capture">3D capture</button><button data-filter="human">Studies</button></div><input type="search" id="search" placeholder="Find a motion…" aria-label="Search motion bank"><div id="bank" class="liblist"><p>Loading recorded movement library…</p></div></div><div class="source-info" id="sourceInfo"></div><div class="import-actions"><button id="captureBtn">＋ Import video</button><button id="importBtn">＋ Motion JSON</button></div><input type="file" accept="video/*" id="videoFile" class="filehidden"><input type="file" accept=".json,application/json" id="jsonFile" class="filehidden"></aside>
 <section class="stage"><div class="stage-view"><canvas id="chamber" aria-label="Rotatable three-dimensional skeletal motion preview"></canvas><div class="stage-top"><div class="stage-title"><strong>Motion chamber</strong><span id="rigKind">3D MOTION CAPTURE</span></div><div class="stage-tools"><button id="stageJam">Loops</button><button id="shuffleBody" class="primary">Mutate body</button><button id="autoSpin">↻ Orbit</button><button id="front">Front</button><button id="side">Side</button><button id="trails" class="on">Trails</button><button id="viewMode">Skeleton</button></div></div><span id="stageRec" hidden></span><button id="catch">Catch A</button><button id="start" class="primary">▶ Start sound</button><div class="legend"><span><i></i> MOTION PATH</span><span><i></i> ACTIVE JOINT</span></div><div class="stage-data"><strong id="rootStage"></strong><br><span>MOTION ACTIVITY</span><br><strong id="activity">0.00</strong><br><span id="angleText">AZ 000°</span></div></div><div class="stage-footer"><div><h2 id="motionName">Distance runner</h2><p id="motionCaption">Human · running gait study</p></div><div class="rotate"><span>360°</span><input type="range" id="rotation" min="0" max="360" value="45" aria-label="Rotate camera"><span id="degree">45°</span></div></div><div class="era-bar"><div class="era-title"><span>Musical time machine</span><strong id="eraText">Free motion · no imposed harmony</strong></div><input id="era" type="range" min="0" max="13" value="0" aria-label="Musical historical style"><div class="era-years"><span>FREE</span><span>1900</span><span>1920s</span><span>1940s</span><span>1960s</span><span>1980s</span><span>2000s</span><span>2020s</span></div></div></section>
 <aside class="panel right"><div class="panel-title"><h2 id="rightTitle">Anatomy / Motion mixer</h2><span id="meterOut">OUT <i></i></span></div><div class="panel-body"><div class="seg" id="rightTabs"><button data-tab="perform">Pads</button><button data-tab="groove">Music</button><button data-tab="sound">Sound</button><button data-tab="jam">Loops</button><button data-tab="seq">Sequence</button><button data-tab="compose">Play</button><button class="active" data-tab="rig">Anatomy</button><button data-tab="data">Info</button></div><div id="composeTab" hidden><div id="score"><h3>Gesture score</h3><p>Catch up to four gestures. Replay them in order with a fresh variation each pass.</p>
 <div id="slots"></div><div class="seg"><button id="runScore">Play score</button><button id="undoScore">Undo catch</button></div>
@@ -174,7 +181,7 @@ body.theaterMode{overflow:hidden}#world{display:block;width:100%;height:100%;tou
 <div id="performTab" hidden>
  <div id="instrumentStrip" aria-label="Live instrument"></div>
  <div class="padLine"><strong id="padName">Play a rhythm</strong><span id="padClock">4 bars</span></div>
- <div id="playGrid"></div>
+ <button id="transformPad"><b>Surprise me</b><span>Tap for a new monster · Hold to roll</span></button><div id="playGrid"></div>
  <div class="padLine"><label for="sweep">Filter sweep</label><output id="sweepValue">Open</output></div>
  <input type="range" min="0" max="100" value="84" id="sweep">
  <div id="padActions"><button id="padBreak">Free</button><button id="padKeep">Keep ↵</button><button id="padMonster">Mutate</button></div>
@@ -303,8 +310,8 @@ function poseBase(p,t){
  if(p.kind==="capture")return capturePose(p,t);
  let phase=TAU*mod(t,p.duration)/p.duration*(p.cycles||5), s=Math.sin(phase), c=Math.cos(phase), s2=Math.sin(phase*2), bow=0, hipY=1.00, sway=0, twist=0,bob=0, armsA=[.24,-.24], armsB=[.75,.75], armsSide=[.11,-.11], legA=[.1,-.1], knee=[.15,.15], legSide=[.035,-.035], headTilt=0, seated=false, neckY=.33, neckZ=.03, armsBias=0;
  const k=p.kind;
- if(k==="run"){legA=[.73*s,-.73*s];knee=[.24+1.02*Math.max(0,-s),.24+1.02*Math.max(0,s)];armsA=[-.68*s,.68*s];armsB=[1.30,1.3];armsSide=[.09,-.09];bob=.045*(1-Math.cos(2*phase));bow=.16;twist=.085*s;headTilt=.025*s;}
- else if(k==="walk"){legA=[.38*s,-.38*s];knee=[.12+.56*Math.max(0,-s),.12+.56*Math.max(0,s)];armsA=[-.39*s,.39*s];armsB=[.22,.22];bob=.018*(1-Math.cos(2*phase));twist=.09*s;bow=.025;}
+ if(k==="run"){legA=[.99*s,-.99*s];knee=[.24+1.02*Math.max(0,-s),.24+1.02*Math.max(0,s)];armsA=[-.94*s,.94*s];armsB=[1.30,1.3];armsSide=[.09,-.09];bob=.08*(1-Math.cos(2*phase));bow=.16;twist=.085*s;headTilt=.025*s;}
+ else if(k==="walk"){legA=[.64*s,-.64*s];knee=[.12+.56*Math.max(0,-s),.12+.56*Math.max(0,s)];armsA=[-.77*s,.77*s];sway=.085*s;headTilt=.12*c;armsB=[.22,.22];bob=.055*(1-Math.cos(2*phase));twist=.09*s;bow=.025;}
  else if(k==="dance"){sway=.12*s;twist=.16*Math.sin(phase/2);legA=[.20*c,-.25*c];knee=[.28+.27*s,.28-.27*s];legSide=[.20+.10*c,-.20+.10*c];armsA=[.7+.50*c,.4+.65*Math.sin(phase+.9)];armsB=[.65+.6*s,.7-.5*s];armsSide=[.4+.35*s,-.42+.27*c];hipY=.90;bob=.07*s2;bow=.03+.07*c;headTilt=.08*s;}
  else if(k==="lift"){const u=(1-c)/2;hipY=1-.30*u;legA=[.72*u,.72*u];knee=[1.45*u,1.45*u];armsA=[.76+.35*u,.76+.35*u];armsB=[.4+.73*u,.4+.73*u];armsSide=[.12,-.12];bow=.50*u;headTilt=.035*s;}
  else if(k==="eat"){seated=true;hipY=.57;legA=[1.45,1.45];knee=[1.45,1.45];armsA=[.85+.2*s,.38];armsB=[.95+.55*s,.55];armsSide=[.11,-.1];bow=.12+.04*s;headTilt=.035*s;neckY=.32;neckZ=.03;}
@@ -350,11 +357,11 @@ function opt(value,label,selected){let e=document.createElement("option");e.valu
 function fillOptions(el,items,selected){el.replaceChildren();for(const [k,v] of items)el.append(opt(k,v,selected));}
 function refreshBlend(){fillOptions($("blendSource"),presets.map(p=>[p.id,p.name]),blendId)}
 function drawMini(c,p){const ctx=c.getContext("2d"),w=c.width=74,h=c.height=74;ctx.fillStyle="#162325";ctx.fillRect(0,0,w,h);ctx.strokeStyle=p.kind==="region"?"#dda971":p.kind==="capture"?"#67d9db":"#c0bd9a";ctx.lineWidth=2;ctx.beginPath();let wave=p._mini||(p._mini=Array.from({length:w},(_,i)=>rawSignals(p,p.duration*i/w).energy));for(let i=0;i<w;i++){let r=wave[i];let y=h*.8-r*h*.67;i?ctx.lineTo(i,y):ctx.moveTo(i,y)}ctx.stroke();ctx.strokeStyle="#55716d";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(5,h-10);ctx.lineTo(w-5,h-10);ctx.stroke()}
-function renderBank(){let q=$("search").value.toLowerCase(),list=presets.filter(p=>(filter==="all"||(filter==="fun"&&fun.includes(p))||filter===p.cat||(filter==="music"&&p.kind==="region"&&/guitar|bass|drum/i.test(p.id))||(filter==="capture"&&p.kind==="capture"))&&(p.name+" "+p.sub).toLowerCase().includes(q));$("bank").replaceChildren();$("bankCount").textContent=list.length+" / "+presets.length+" MOTIONS";for(const p of list){const el=document.createElement("button");el.className="preset"+(p===current?" active":"");el.draggable=true;el.dataset.id=p.id;let c=document.createElement("canvas"),name=document.createElement("span");name.className="name";let b=document.createElement("b"),sm=document.createElement("small");b.textContent=p.name;sm.textContent=(p.kind==="capture"?"CAPTURE · ":p.kind==="region"?"REGION · ":"STUDY · ")+p.sub;name.append(b,sm);let a=document.createElement("span");a.className="chev";a.textContent="›";el.append(c,name,a);el.onclick=()=>{choose(p);if(!muted&&!audible())startSound()};el.ondragstart=e=>e.dataTransfer.setData("text/plain",p.id);$("bank").append(el);drawMini(c,p)}}
-function refreshInfo(){let p=current;$("motionName").textContent=p.name;$("motionCaption").textContent=p.sub+" · "+p.duration.toFixed(1)+" s loop";$("rigKind").textContent=p.kind==="capture"?"3D MOTION CAPTURE / RETARGETED":p.kind==="region"?"MEASURED REGION → INTERPRETED RIG":"PROCEDURAL 3D RIG";$("sourceInfo").replaceChildren();let b=document.createElement("b");b.textContent=p.kind==="capture"?"Recorded 3D joints":p.kind==="region"?"Measured signal":"Motion study";$("sourceInfo").append(b,document.createElement("br"),document.createTextNode(p.kind==="region"?(p.track.sample_method==="manual-landmarks"?"Manual 2D articulation; not tracked bones.":"Region change only; not tracked bones."):p.desc));$("dataName").textContent=p.name;$("dataType").textContent=p.kind==="region"?(p.track.sample_method==="manual-landmarks"?"Manually mapped 2D landmark-derived signal; procedural character.":"Measured image-region sample, mapped to a procedural character."):p.kind==="capture"?"CMU optical motion capture · source trial "+p.clip.id:"Original procedural kinematic motion; no external capture.";
+function renderBank(){let q=$("search").value.toLowerCase(),list=presets.filter(p=>(filter==="all"||(filter==="fun"&&fun.includes(p))||filter===p.cat||(filter==="music"&&p.kind==="region"&&/guitar|bass|drum/i.test(p.id))||(filter==="capture"&&p.kind==="capture"))&&(p.name+" "+p.sub).toLowerCase().includes(q));$("bank").replaceChildren();$("bankCount").textContent=list.length+" / "+presets.length+" MOTIONS";for(const p of list){const el=document.createElement("button");el.className="preset"+(p===current?" active":"");el.draggable=true;el.dataset.id=p.id;let c=document.createElement("canvas"),name=document.createElement("span");name.className="name";let b=document.createElement("b"),sm=document.createElement("small");b.textContent=p.name;sm.textContent=(p.kind==="capture"?"CAPTURE · ":p.kind==="region"?"REGION · ":"STUDY · ")+p.sub;name.append(b,sm);let a=document.createElement("span");a.className="chev";a.textContent="›";el.append(c,name,a);el.onclick=()=>playMotion(p);el.ondragstart=e=>e.dataTransfer.setData("text/plain",p.id);$("bank").append(el);drawMini(c,p)}}
+function refreshInfo(){let p=current;for(const el of $('quickMoves').children)el.setAttribute('aria-pressed',el.dataset.move===p.id);$("motionName").textContent=p.name;$("motionCaption").textContent=p.sub+" · "+p.duration.toFixed(1)+" s loop";$("rigKind").textContent=p.kind==="capture"?"3D MOTION CAPTURE / RETARGETED":p.kind==="region"?"MEASURED REGION → INTERPRETED RIG":"PROCEDURAL 3D RIG";$("sourceInfo").replaceChildren();let b=document.createElement("b");b.textContent=p.kind==="capture"?"Recorded 3D joints":p.kind==="region"?"Measured signal":"Motion study";$("sourceInfo").append(b,document.createElement("br"),document.createTextNode(p.kind==="region"?(p.track.sample_method==="manual-landmarks"?"Manual 2D articulation; not tracked bones.":"Region change only; not tracked bones."):p.desc));$("dataName").textContent=p.name;$("dataType").textContent=p.kind==="region"?(p.track.sample_method==="manual-landmarks"?"Manually mapped 2D landmark-derived signal; procedural character.":"Measured image-region sample, mapped to a procedural character."):p.kind==="capture"?"CMU optical motion capture · source trial "+p.clip.id:"Original procedural kinematic motion; no external capture.";
  $("dataDetail").textContent=p.kind==="region"?p.samples.length+" samples · "+(p.track.source_start_sec!==undefined?(p.track.source_start_sec+"–"+p.track.source_end_sec+" s in source · "):"")+(p.track.sample_method==="manual-landmarks"?"Manual landmark mapping. ":"Normalized image change. ")+p.desc:p.desc;
 }
-function choose(p){playing=true;let changed=(current.kind==="region")!==(p.kind==="region");if(changed){const anatomy=["feet","hands","torso","face"],measured=["energy","horizontal","vertical","velocity"],names=p.kind==="region"?["Activity / level","Horizontal / change","Vertical / change","Rate / change"]:["Feet / impact","Hands / gesture","Torso / flow","Head / nuance"];voices.forEach((v,i)=>{if(v.source===(p.kind==="region"?anatomy[i]:measured[i]))v.source=(p.kind==="region"?measured[i]:anatomy[i]);v.name=names[i]});renderPatches()}current=p;time=0;resetEvents();renderBank();refreshInfo();timelineDirty=true;syncTransport()}
+function choose(p){playing=true;let changed=(current.kind==="region")!==(p.kind==="region");if(changed){const anatomy=["feet","hands","torso","face"],measured=["energy","horizontal","vertical","velocity"],names=p.kind==="region"?["Activity / level","Horizontal / change","Vertical / change","Rate / change"]:["Feet / impact","Hands / gesture","Torso / flow","Head / nuance"];voices.forEach((v,i)=>{if(v.source===(p.kind==="region"?anatomy[i]:measured[i]))v.source=(p.kind==="region"?measured[i]:anatomy[i]);v.name=names[i]});renderPatches()}current=p;time=0;resetEvents();if(p.kind==='region')renderBank();for(const el of $('bank').children)el.classList.toggle('active',el.dataset.id===p.id);refreshInfo();timelineDirty=true;syncTransport()}
 function renderPatches(){const holder=$("patches");holder.replaceChildren();$("tracklabels").replaceChildren();voices.forEach((v,i)=>{let box=document.createElement("div");box.className="patch";box.style.setProperty("--col",COLORS[i]);box.innerHTML='<div class="patchhead"><b></b><small>0.00</small><button title="Mute or enable voice">●</button></div><div class="patchrow"><select aria-label="Motion source"></select><select aria-label="Instrument"></select></div><div class="meterrow"><div class="meter"><i></i></div><input type="range" min="0" max="1" step=".01" aria-label="Voice level"></div>';box.querySelector("b").textContent=v.name;const sels=box.querySelectorAll("select"), toggle=box.querySelector("button"),gain=box.querySelector("input");
  fillOptions(sels[0],[...Object.entries(jointSources),...Object.entries(singleJoints).map(([k,v])=>["j:"+k,"Rig: "+v]),...presets.filter(p=>p.kind==="region"||p.kind==="capture").map(p=>["r:"+p.id,p.name])],v.source);fillOptions(sels[1],Object.entries(instrumentNames),v.instrument);gain.value=v.volume;
  const sync=()=>{toggle.textContent=v.active?"●":"○";toggle.classList.toggle("mutedvoice",!v.active);toggle.setAttribute("aria-pressed",v.active);};sync();toggle.onclick=()=>{v.active=!v.active;sync();if(!v.active)stopVoice(i)};sels[0].onchange=()=>{v.source=sels[0].value;timelineDirty=true;resetEvents()};sels[1].onchange=()=>{v.instrument=sels[1].value;resetEvents()};gain.oninput=()=>{v.volume=+gain.value;};
@@ -2174,7 +2181,7 @@ function performStep(p,count,t,unit){
  if(!voice.active)return;
  const movement=states[[0,2,1,3][lane]].prev;
  const strength=e.strength*(.81+.19*movement)*clamp(voice.volume*1.85);
- const base=[35,35,52,59][lane]+phrase.key+e.note;
+ const base=[35,35,52,59][lane]+phrase.key+e.note+(rack.transpose||0);
  const octave=rack.voice===1?12:rack.voice===3&&lane>1?-12:0;
  const hz=440*2**((base+octave-69)/12);
  const at=t+unit*e.delay;
@@ -2188,6 +2195,7 @@ function performStep(p,count,t,unit){
  if(v!==2||lane===1)rackNote([3,3,0,1,3][v],hz*ratio,strength*.56,reply,unit*.56,false,true);
  struck[[0,5,2,3,7][v]]=reply
  }
+ if(rack.act&&count%4===0)struck[rack.act[(count>>2)%4]]=at;
  if(accent||double)struck[(p.move+([0,1,4,2][lane]))%8]=at;
 }
 function rackTick(){
@@ -2229,7 +2237,7 @@ function syncPads(bar=Math.max(0,Math.floor(rack.flash/16))){
  $('padKeep').textContent=decks.every(Boolean)?'My jams':'Keep ↵';
 }
 function releaseRiff(){
- rack.run=false;rack.generate=false;rack.pausedAt=null;rack.flash=-1;
+ rack.act=null;rack.transpose=0;rack.run=false;rack.generate=false;rack.pausedAt=null;rack.flash=-1;
  syncPads()
 }
 function rackReady(){
@@ -2313,6 +2321,67 @@ $('padMonster').onclick=()=>pressPad(rack.pad<0?3:rack.pad,true);
 $('sweep').oninput({target:$('sweep')});syncPads();
 
 $("stop").addEventListener("click",releaseRiff);
+// A short call on each press, then a four-beat physical answer.
+const routines=[
+ [0,4,0,6], // high step, kick and bow
+ [4,0,4,5], // run away
+ [2,7,5,2], // wind up, jump and land
+ [1,2,1,3], // double take
+ [6,5,7,4]  // stumble and recover
+];
+let gag=0,rollTimer=0;
+function punctuation(n){
+ if(!ac||muted)return;
+ const t=ac.currentTime+.006,u=15/tempo;
+ const root=[82.41,55,110,164.81,73.42][n];
+ const figures=[[[0,0,1],[1,3,2.5]],[[0,0,1],[.5,1,2],[1,2,1.5]],[[0,1,1],[.4,3,2],[.8,3,4],[2,0,.5]],[[0,2,1],[.58,2,1.5]],[[0,0,1],[.33,3,3],[.66,2,2],[1,1,1]]];
+ for(const [delay,lane,mul] of figures[n])rackNote(lane,root*mul,delay?.61:.96,t+delay*u,u*.85,!delay,!!delay);
+ rack.act=routines[n];rack.transpose=[0,-5,7,12,-2][n];
+ struck.fill(-100);struck[rack.act[0]]=t;struck[rack.act[1]]=t+u*1.45
+}
+function playMotion(p){
+ choose(p);
+ if(muted)return;
+ const n=/jump|leap/i.test(p.name)?2:/run|sprint/i.test(p.name)?1:/walk/i.test(p.name)?0:3+presets.indexOf(p)%2;
+ rack.voice=[0,2,1,3,4][n];
+ if(!rack.run){
+ pressPad([0,5,3,1,8][n]);
+ }else{
+ listenToLive(true);patchRack();
+ const pad=padBook[rack.pad];pad.take=(pad.take+1)%4;syncPads()
+ }
+ punctuation(n)
+}
+for(const el of $('quickMoves').children)el.onclick=()=>playMotion(presets.find(p=>p.id===el.dataset.move));
+const hitPad=$('transformPad');
+function slap(){
+ const options=fun.filter(p=>p!==current);
+ choose(options[Math.floor(Math.random()*options.length)]);
+ shuffleBody(true);
+ gag=(gag+1)%5;
+ if(!muted){
+ if(!rack.run)pressPad(rack.pad<0?3:rack.pad,true);
+ else listenToLive(true);
+ if(ac){
+ rack.voice=(rack.voice+1)%5;
+ const p=padBook[rack.pad];p.take=(p.take+1)%4;p.seed=(p.seed||0)+1;
+ rack.generate=true;patchRack();punctuation(gag);syncPads()
+ }
+ }
+ hitPad.animate([{transform:'scale(.96)',filter:'brightness(1.65)'},{transform:'scale(1)',filter:'none'}],{duration:145})
+}
+function endRoll(){clearTimeout(rollTimer);rollTimer=0}
+function roll(){slap();rollTimer=setTimeout(roll,30000/tempo)}
+hitPad.onpointerdown=e=>{
+ if(e.button!==0||!e.isPrimary)return;
+ hitPad.setPointerCapture(e.pointerId);endRoll();slap();rollTimer=setTimeout(roll,Math.max(300,30000/tempo))
+};
+hitPad.onpointerup=hitPad.onpointercancel=hitPad.onlostpointercapture=endRoll;
+hitPad.onclick=e=>{if(!e.detail)slap()};
+window.addEventListener('blur',endRoll);
+document.addEventListener('visibilitychange',endRoll);
+for(const id of ['stop','mute','play'])$(id)?.addEventListener('click',endRoll);
+
 
 function stamp(x){return String(Math.floor(x/60)).padStart(2,"0")+":"+String(Math.floor(x%60)).padStart(2,"0")+"."+Math.floor((x%1)*10)}
 let drawKey="",lastDraw=0;function frame(ms,inVR=false){if(vrSession&&!inVR)return;scoreTick();let dt=last?Math.min(.067,(ms-last)/1000):0;last=ms;advanceBody(dt);if(spin)yaw=mod(yaw+dt*.52,TAU);if(playing){time+=dt*speed;if(time>=current.duration){if(loop||slot>=0){time=mod(time,current.duration);resetEvents()}else{time=current.duration;playing=false;silence();syncTransport()}}}
@@ -2322,7 +2391,7 @@ function switchTab(name){tab=name;$("rightTabs").parentNode.scrollTop=0;for(let 
 function syncMusicalControls(){ui();$("root").disabled=mode==="raw";$("scale").disabled=mode==="raw";$("tempo").disabled=mode!=="grid";}
 function applyStyle(){selectEngine("classic");let x=styles[+$("era").value];mode=x[1];scale=x[2];root=x[3];tempo=x[4];$("mode").value=mode;$("scale").value=scale;$("root").value=String(root);$("tempo").value=String(tempo);voices.forEach((v,i)=>v.instrument=x[5][i]);$("eraText").textContent=x[0]+(mode==="raw"?" · no imposed harmony":" · original palette");$("modeLabel").textContent=mode==="raw"?"Free":mode==="key"?"In key":"Grid";silence();renderPatches();syncMusicalControls();}
 function setFader(id,out,assign){$(id).oninput=()=>{let x=+$(id).value;assign(x);$(out).textContent=Math.round(x*100)+"%";timelineDirty=true;};}
-function shuffleBody(){const sets=[["Elephant","Wings","Giraffe"],["Bird","Crane","Kangaroo"],["Machine","T-Rex","Tiger"],["Elephant","Crane","Kangaroo"],["Bird","Wings","Giraffe"]];let a=sets[(++mutationIndex)%sets.length];[head,arms,legs]=a;tail=["Dinosaur","Scorpion","Mechanical","Serpent"][mutationIndex%4];$("tail").value=tail;for(const [id,v] of [["head",head],["arms",arms],["legs",legs]])$(id).value=v;spin=true;$("autoSpin").classList.add("on");timelineDirty=true;transformSound();}
+function shuffleBody(live){const sets=[["Elephant","Wings","Giraffe"],["Bird","Crane","Kangaroo"],["Machine","T-Rex","Tiger"],["Elephant","Crane","Kangaroo"],["Bird","Wings","Giraffe"]];let a=sets[(++mutationIndex)%sets.length];[head,arms,legs]=a;tail=["Dinosaur","Scorpion","Mechanical","Serpent"][mutationIndex%4];$("tail").value=tail;for(const [id,v] of [["head",head],["arms",arms],["legs",legs]])$(id).value=v;timelineDirty=true;if(live===true){rigSignature=rigKey();return}spin=true;$("autoSpin").classList.add("on");transformSound();}
 let mutationIndex=0;
 function resetRig(){head="Human";arms="Human";legs="Human";tail="None";$("tail").value=tail;bodySize=1;blend=0;blendPart="all";$("blendPart").value="all";amplitude=1;gravity=1;for(const id of ["head","arms","legs"])$(id).value="Human";for(const [id,value,out] of [["bodySize",1,"sizeVal"],["blend",0,"blendVal"],["amplitude",1,"ampVal"],["gravity",1,"gravityVal"]]){$(id).value=value;$(out).textContent=Math.round(value*100)+"%";}timelineDirty=true;}
 function download(data,name){let b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(b),a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("Exported "+name);}

@@ -1,8 +1,8 @@
 {
-  "build" : 13,
-  "notes" : "Drag the green line to set output volume. Watch the yellow mic meter. Click the pill to open or fold device controls.",
-  "sha256" : "08e204086587630244b88379cedb96697391b151fb2d3c3b74862f137f972b17",
-  "signature" : "DvJL19HaOIWU9yg\/7OYdgPOK9phq\/4sjm4w07I3rXwHQyTvrMpYY8zhOTgXwL1Tw5MWVHo44rb8EcNa8iy+HBg==",
-  "url" : "https:\/\/sculptasonic.com\/updates\/Audio-Bubble-Basic-1.4.2.zip",
-  "version" : "1.4.2"
+  "build" : 15,
+  "notes" : "Fold the bubble into a small pill that still shows your output and input.",
+  "sha256" : "6a3b00fa5afb551f97adf34b89db51e2ced37d73d2665a757af4dd54be9368d9",
+  "signature" : "l3IC3dzQiOquFBSlQ0738L6ZqsQXdCfC4oDoNCPiEAYGDdLzWk1TUfGKm2uWL+n99cgfjT66QnQ0NDidiCsmCA==",
+  "url" : "https:\/\/sculptasonic.com\/updates\/Audio-Bubble-Basic-1.5.0.zip",
+  "version" : "1.5.0"
 }

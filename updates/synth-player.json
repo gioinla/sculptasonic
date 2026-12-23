@@ -1,7 +1,7 @@
 {
- "version": "3.12.4",
- "build": 58,
- "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.12.4.zip",
- "signature": "GpjvNXqyAbshkNR3VxonsPrL68vHfH/OvmJPAuYyImGCuE3iCkiQSizTPkTFGoeXtuM7Qh2PbVdZaNUsV3/lCg==",
- "notes": "Gio's pocket: the 4 now lands a little ahead of the beat (Gio's pick), over a laid-back groove with the 1 dead on. Includes the distortion and crash fixes."
+ "version": "3.12.5",
+ "build": 59,
+ "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.12.5.zip",
+ "signature": "71GLkwocws4Qn2X252WhDYMZGSBCHf2KfsTG4DQ5mhae+k53qxZeFZOlgiEAuV6Pggd+Li8zQCBlWXjqmNojCg==",
+ "notes": "Distortion fixed at the source: LEA's band no longer runs through a bit-crusher, the automatic level never pushes a synth into its limiter, and kept loops aren't squashed."
 }

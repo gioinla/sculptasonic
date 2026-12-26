@@ -1,8 +1,8 @@
 {
-  "build" : 1,
-  "notes" : "Find macOS Privacy & Security and review the developer before deciding.",
-  "sha256" : "efe62a69ed08034b30e393e779ab1d1baed641b38b6746d05f05ea8296372873",
-  "signature" : "lUj5fIIulgc4XEaMcjodbn5mflFzN+rkNnNicbgqnWn1EZnYkYx2b0mKj9PtB8kF0DClr8oF\/BMb7ndudd\/6BA==",
-  "url" : "https:\/\/sculptasonic.com\/updates\/Open-Anyway-1.0.zip",
-  "version" : "1.0"
+  "build": 2,
+  "notes": "Updated Open Anyway beta.",
+  "sha256": "3ebe2ff9418fef051f24851aa5fcf5fd7d0b2d8eaf5450667fd74d4b3f47fc0b",
+  "signature": "jlHtD2V4B+3CflamH+USysuVAkCRsBM8VfFfGeVNjZM959LC/RVXNxQ1Qzb263aGOnn1Pu6xhCZR2U1PbJ93Dg==",
+  "url": "https://sculptasonic.com/updates/Open-Anyway-1.1.zip",
+  "version": "1.1"
 }

@@ -1,7 +1,8 @@
 {
- "version": "3.12.5",
- "build": 59,
- "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.12.5.zip",
- "signature": "71GLkwocws4Qn2X252WhDYMZGSBCHf2KfsTG4DQ5mhae+k53qxZeFZOlgiEAuV6Pggd+Li8zQCBlWXjqmNojCg==",
- "notes": "Distortion fixed at the source: LEA's band no longer runs through a bit-crusher, the automatic level never pushes a synth into its limiter, and kept loops aren't squashed."
+  "build": 67,
+  "notes": "Improved Synth Player beta, groove and instrument workflow.",
+  "sha256": "2442b1f520a50b3c0020c9e53a6401fb2b6944b79eb16ceead16aea7c44e8825",
+  "signature": "kFOG6uY9uKOvos9vzDQIo9Gyo28uYRojkLkVoB+V7DHGu4YAijKkCpzRjsxw3OjQiuK3YhuTz3xiPZNnhkCkCw==",
+  "url": "https://sculptasonic.com/updates/Giosound-synth-player-3.17.2.zip",
+  "version": "3.17.2"
 }

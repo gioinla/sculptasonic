@@ -1,8 +1,8 @@
 {
-  "build" : 12,
-  "notes" : "The bubble can no longer get stuck off the edge of the screen: drag it anywhere and it stays fully visible. Plus Music Stores, M'Bila and Elumba, playable gear drawers.",
-  "sha256" : "211b00c5efdcefb31bd0866540e454e6fe71a35a41a248940fdec55c5787807f",
-  "signature" : "OYESsW\/a+S3R3t2XXOwkasIFlwRP30SNYTtVLQRwQh\/+Ev5EKL2w1Xe1doYO5M\/PRUL+5\/a9PhRuXOQR2xRLCQ==",
-  "url" : "https:\/\/sculptasonic.com\/updates\/Audio-Bubble-Learn-1.4.1.zip",
-  "version" : "1.4.1"
+  "build": 15,
+  "notes": "Improved Learn beta, refreshed educational content and audio handling.",
+  "sha256": "f820933b03d6e9cd00f5f8a60b81850d7811f8205a1138b9061a6930ee4720a1",
+  "signature": "2ti8q+bOy3oE3TbWquVcUJAk2F2rHTDySpu5bbK4zvYqMgAZ2fCmex49jCUk/XGMzRkF2DdT/TfCnPBLZB3mDg==",
+  "url": "https://sculptasonic.com/updates/Audio-Bubble-Learn-1.5.0.zip",
+  "version": "1.5.0"
 }

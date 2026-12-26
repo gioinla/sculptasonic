@@ -1,7 +1,8 @@
 {
- "version": "3.12.5",
- "build": 59,
- "url": "https://sculptasonic.com/updates/Giosound-launcher-3.12.5.zip",
- "signature": "rJzWTtAe/kDMk82YeSF8wRh7QpUhKhOaWfm7OCnZxBX+JP+GSQk+zxpVkT/ZqkM1E9hA4HsDSnQpKKUQFCUtCw==",
- "notes": "Distortion fixed at the source: LEA's band no longer runs through a bit-crusher, the automatic level never pushes a synth into its limiter, and kept loops aren't squashed."
+  "build": 65,
+  "notes": "Improved Launcher beta with integrated Synth Player.",
+  "sha256": "3ad32da1828997c4dd22ec9efa0d59729a829c69ec11d2f11ddd6ad8ba4e060f",
+  "signature": "Oc9TPUyEybMbyBc9pIcwh/z4+u2mkgYOKz1s9mvnPzQ3S68iXsJZ5Lhsd/3bFsJBl3dIKAODhgGNKwGGl89dCA==",
+  "url": "https://sculptasonic.com/updates/Giosound-launcher-3.17.0.zip",
+  "version": "3.17.0"
 }

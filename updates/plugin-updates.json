@@ -1,8 +1,8 @@
 {
-  "build" : 1,
-  "notes" : "Compare versions with a bundled catalog and visit the maker for updates.",
-  "sha256" : "ed0c79ce86cd7443cff6cfabb0894905d131f2a1d35d97bdf9ad7ba144aa97d6",
-  "signature" : "W5BDS7aDzqVuRSZHp0ku+xGcE0DxxeSsmI2pQwvOSvWcusZaFG2EC7JzWCV5TLCuKbw2w58ZvFUVPVvYz7reDw==",
-  "url" : "https:\/\/sculptasonic.com\/updates\/Plug-in-Updates-1.0.zip",
-  "version" : "1.0"
+  "build": 2,
+  "notes": "Updated Plug-in Updates beta.",
+  "sha256": "71c3ebf4393a62acb94854ac8f9b67299b2ab2684d7f0a7abee092c3b994908e",
+  "signature": "eaJPwgcbLmNOSCrdQarzyDBDzAerKQVMS3Uewi2lRcikwYVtAqwKHDzx0ctd68G6kRE5PmJ+U3NHSGl4pTXuAA==",
+  "url": "https://sculptasonic.com/updates/Plug-in-Updates-1.1.zip",
+  "version": "1.1"
 }

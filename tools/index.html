@@ -224,7 +224,7 @@ footer .legal{flex-basis:100%;font-size:14px;font-weight:400;opacity:.8}footer .
  <span class="big">Sculptasonic</span>
  <span>Made by Gio · GIOSOUND</span>
  <a href="https://giosound.com">giosound.com</a>
- <span class="legal">© 2026 Gio (PierGiorgio Bertuccelli). All rights reserved. Free to use. · <a href="#credits">Credits</a> · <a href="/tools/terms/">Terms</a> · <a href="/tools/privacy/">Privacy</a></span>
+ <span class="legal">© 2026<span class="yr"></span> Gio (PierGiorgio Bertuccelli). All rights reserved. Free to use. · <a href="#credits">Credits</a> · <a href="/tools/terms/">Terms</a> · <a href="/tools/privacy/">Privacy</a></span>
 </footer>
 
 <script>
@@ -304,5 +304,6 @@ function draw(t){cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';cx.
 if(still){draw(4000)}else{let last=0,run=true;document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(loop)});function loop(t){if(!run)return;if(t-last>33){draw(t);last=t}requestAnimationFrame(loop)}requestAnimationFrame(loop)}
 }
 </script>
+<script>{const y=new Date().getFullYear();if(y>2026)document.querySelectorAll(".yr").forEach(e=>e.textContent="–"+y)}</script>
 </body>
 </html>
